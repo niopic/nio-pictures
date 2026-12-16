@@ -69,6 +69,11 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
             ))}
           </div>
 
+          {pkg.moreLink && (
+            <a class="card__more" href={pkg.moreLink.href} data-cta={`pricing_${pkg.id}_more`}>
+              {pkg.moreLink.label} &rarr;
+            </a>
+          )}
           <a class="card__cta" href={ctaHref} data-cta={`pricing_${pkg.id}`} data-cta-location="homepage_pricing">
             {ctaLabel}
           </a>
@@ -316,6 +321,24 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
     background: var(--gold-dark);
     border-color: var(--gold-dark);
     color: var(--cream);
+  }
+
+  /* ---- Quiet secondary link (e.g. Legacy -> private commissions) ---- */
+  .card__more {
+    display: block;
+    margin: -0.5rem 0 1.25rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-decoration: underline;
+    text-decoration-color: var(--cream-border);
+    text-underline-offset: 3px;
+    transition: color var(--dur-fast);
+  }
+  .card__more:hover,
+  .card__more:focus-visible {
+    color: var(--gold);
   }
 
   /* ---- Add-ons ---- */

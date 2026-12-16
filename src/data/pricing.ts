@@ -50,6 +50,8 @@ export interface Package {
   photoTurnaround: Turnaround;
   /** Explicit sort position in pricing UI (lower renders first) */
   order: number;
+  /** Optional quiet text link shown above the card's CTA */
+  moreLink?: { label: string; href: string };
 }
 
 export interface AddOn {
@@ -203,6 +205,10 @@ export const PACKAGES: Package[] = [
       },
     ],
     order: 4,
+    moreLink: {
+      label: "Want more than a session? See private commissions",
+      href: "/private-commissions",
+    },
   },
 ];
 

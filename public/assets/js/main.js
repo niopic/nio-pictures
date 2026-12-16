@@ -256,6 +256,24 @@
     });
   }
 
+  /* ── Preselect contact subject from ?type= (private commissions page) ── */
+  if (contactForm) {
+    const type = new URLSearchParams(window.location.search).get("type");
+    const subject = contactForm.querySelector('select[name="subject"]');
+    if (
+      type === "private-commission" &&
+      subject &&
+      subject.querySelector('option[value="private-commission"]')
+    ) {
+      subject.value = "private-commission";
+      const msg = contactForm.querySelector('textarea[name="message"]');
+      if (msg) {
+        msg.placeholder =
+          "Which commission you have in mind, your dates and location, and any privacy or NDA needs…";
+      }
+    }
+  }
+
   /* ── Lead magnet form submission ─────────────────────────── */
   const leadMagnetForm = document.querySelector("#lead-magnet-form");
   if (leadMagnetForm) {
