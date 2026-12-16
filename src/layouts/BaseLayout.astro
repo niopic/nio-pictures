@@ -1,5 +1,6 @@
 ---
 import { buildOfferCatalog } from "../data/pricing";
+import { liveListings, extraProfiles } from "../data/listings";
 import logoImage from "../assets/images/logo.png";
 
 interface Props {
@@ -91,9 +92,14 @@ const businessSchema = {
     acquireLicensePage: "https://niopictures.com/contact",
   },
   sameAs: [
-    "https://www.instagram.com/nio_pictures",
-    "https://www.facebook.com/profile.php?id=61580596898855",
-    "https://share.google/8ODqUDxsuIFcxecMo",
+    ...new Set([
+      "https://www.instagram.com/nio_pictures",
+      "https://www.facebook.com/profile.php?id=61580596898855",
+      "https://share.google/8ODqUDxsuIFcxecMo",
+      "https://niopictures.pixieset.com/",
+      ...liveListings.map((l) => l.url),
+      ...extraProfiles,
+    ]),
   ],
   aggregateRating: {
     "@type": "AggregateRating",

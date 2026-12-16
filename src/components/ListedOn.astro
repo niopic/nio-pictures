@@ -1,0 +1,74 @@
+---
+import { liveListings } from "../data/listings";
+---
+
+{
+  liveListings.length > 0 && (
+    <section class="listed-on" aria-labelledby="listed-on-heading">
+      <div class="container">
+        <p id="listed-on-heading" class="eyebrow listed-on__label">
+          Featured &amp; Listed On
+        </p>
+        <ul class="listed-on__list">
+          {liveListings.map((l) => (
+            <li class="listed-on__item">
+              <a
+                href={l.url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`NiO Pictures on ${l.name} (opens in a new tab)`}
+              >
+                NiO Pictures on {l.name}
+              </a>
+              <span class="listed-on__note">{l.description}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .listed-on {
+    padding: clamp(1.75rem, 4vw, 2.5rem) 0;
+    border-top: 1px solid var(--border-light);
+    text-align: center;
+  }
+  .listed-on__label {
+    margin-bottom: 1rem;
+  }
+  .listed-on__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 60rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 2rem;
+  }
+  .listed-on__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+  }
+  .listed-on__item a {
+    color: var(--cream);
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-color: var(--border-light);
+    text-underline-offset: 0.25em;
+    transition: color var(--dur-fast), text-decoration-color var(--dur-fast);
+  }
+  .listed-on__item a:hover,
+  .listed-on__item a:focus-visible {
+    color: var(--gold);
+    text-decoration-color: var(--gold);
+  }
+  .listed-on__note {
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+</style>

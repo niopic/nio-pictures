@@ -1,6 +1,7 @@
 ﻿---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Nav from "../components/Nav.astro";
+import ListedOn from "../components/ListedOn.astro";
 import { Image } from "astro:assets";
 import { aboutImages } from "../content/images.config";
 const title = "About Palanivel | NiO Pictures Photographer — Katy TX";
@@ -388,6 +389,9 @@ const extraHead = `<script type="application/ld+json">
       </p>
     </div>
   </section>
+
+  <!-- ── Featured & Listed On ───────────────────────────────── -->
+  <ListedOn />
 
   <!-- ── CTA ────────────────────────────────────────────────── -->
   <section class="cta-banner reveal">
