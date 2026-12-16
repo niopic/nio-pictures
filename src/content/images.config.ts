@@ -53,8 +53,8 @@ import portfolioVeliorRunwayMagenta from "../assets/images/portfolio/portfolio-v
 
 import homeAboutPortrait from "../assets/images/home-about-portrait.webp";
 import homeAboutMain from "../assets/images/home-about-main.webp";
-import homeEventsPanel from "../assets/images/home-events-panel.webp";
-import homeFamilyPanel from "../assets/images/home-family-panel.webp";
+import homeEventsPanel from "../assets/images/home-events-panel-haldi.webp";
+import homeFamilyPanel from "../assets/images/home-family-panel-tree.webp";
 import homeEventsHero from "../assets/images/home-events-hero.webp";
 import homeFamilyHero from "../assets/images/home-family-hero.webp";
 import homeGridEvents from "../assets/images/home-grid-events.webp";
@@ -699,11 +699,11 @@ export const homeImages = {
   ),
   servicePanelEvents: withDimensions(
     homeEventsPanel,
-    "Katy TX event photography panel image featuring polished celebration coverage",
+    "Father laughing as he applies turmeric to his daughter's feet during her turmeric ceremony before a half-saree celebration, with a rose and marigold backdrop",
   ),
   servicePanelFamily: withDimensions(
     homeFamilyPanel,
-    "Outdoor family portrait in natural golden-hour light in a Katy TX park, showing candid connection between a mother, teenage son, and father",
+    "Smiling family of three under a tree in a park, the father holding their young son while the mother leans on his shoulder",
   ),
   gridSlot1: withDimensions(
     homeGridEvents,
