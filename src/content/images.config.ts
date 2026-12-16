@@ -60,6 +60,9 @@ import homeFamilyHero from "../assets/images/home-family-hero.webp";
 import homeGridEvents from "../assets/images/home-grid-events.webp";
 import homeGridFamily from "../assets/images/home-grid-family.webp";
 import homeGridPortrait from "../assets/images/home-grid-portrait.webp";
+import homeGridFamilyKiss from "../assets/images/home-grid-family-kiss.webp";
+import homeGridGarba from "../assets/images/home-grid-garba.webp";
+import homeGridVeliorRed from "../assets/images/home-grid-velior-red.webp";
 
 import housewarmingHero from "../assets/images/housewarming-hero.webp";
 import housewarmingGrid1 from "../assets/images/housewarming-grid1.webp";
@@ -706,28 +709,28 @@ export const homeImages = {
     "Smiling family of three under a tree in a park, the father holding their young son while the mother leans on his shoulder",
   ),
   gridSlot1: withDimensions(
-    homeGridEvents,
-    "Wide night photography of a Houston-area home celebration with pool lighting and gathered guests",
+    homeGridFamilyKiss,
+    "Father kissing his baby son's head as the smiling mother holds him close during an outdoor family session in a Katy TX park",
   ),
   gridSlot2: withDimensions(
-    homeGridFamily,
-    "Housewarming ritual photography in Katy TX capturing a candid traditional ceremony moment",
+    homeGridGarba,
+    "Woman in a red and gold chaniya choli dancing garba at night under string lights, framed through a carved wooden arch",
   ),
   gridSlot3: withDimensions(
     homeEventsHero,
     "Solo portrait photography of a young woman at a Katy TX half-saree ceremony with floral backdrop styling",
   ),
   gridSlot4: withDimensions(
-    homeAboutMain,
-    "Silver Kamadhenu idol detail photography styled for a Katy TX housewarming celebration",
+    homeGridFamily,
+    "Housewarming ritual photography in Katy TX capturing a candid traditional ceremony moment",
   ),
   gridSlot5: withDimensions(
-    homeFamilyHero,
-    "Mother and daughter portrait photography in Katy TX showing genuine warmth and connection",
+    homeGridVeliorRed,
+    "Runway model in a sculpted red satin gown with a dramatic collar at the Velior 3.0 Fashion Show in Houston TX",
   ),
   gridSlot6: withDimensions(
-    homeGridPortrait,
-    "Outdoor family photography in golden hour light for a Katy TX family near Houston",
+    portfolioMothersEmbrace,
+    "Mother and daughter embracing at home in Katy TX, both smiling with henna-decorated hands",
   ),
 };
 
