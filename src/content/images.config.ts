@@ -53,7 +53,7 @@ import portfolioVeliorRunwayMagenta from "../assets/images/portfolio/portfolio-v
 
 import homeAboutPortrait from "../assets/images/home-about-portrait.webp";
 import homeAboutMain from "../assets/images/home-about-main.webp";
-import homeEventsPanel from "../assets/images/home-events-panel-haldi.webp";
+import homeEventsPanel from "../assets/images/home-events-panel-portrait.webp";
 import homeFamilyPanel from "../assets/images/home-family-panel-tree.webp";
 import homeEventsHero from "../assets/images/home-events-hero.webp";
 import homeFamilyHero from "../assets/images/home-family-hero.webp";
@@ -699,7 +699,7 @@ export const homeImages = {
   ),
   servicePanelEvents: withDimensions(
     homeEventsPanel,
-    "Father laughing as he applies turmeric to his daughter's feet during her turmeric ceremony before a half-saree celebration, with a rose and marigold backdrop",
+    "Smiling girl in a pink and red half-saree with gold jewelry and mehndi-covered hands, seated before a floral backdrop at her half-saree ceremony",
   ),
   servicePanelFamily: withDimensions(
     homeFamilyPanel,
