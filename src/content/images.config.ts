@@ -84,10 +84,12 @@ import eventsFamilyHero from "../assets/images/events-family-hero.webp";
 import eventsFamilyPanel from "../assets/images/events-family-panel.webp";
 
 import familyHeroNew from "../assets/images/family-hero-new.webp";
+import familyHeroFall from "../assets/images/family-hero-fall.webp";
 import familyPanel from "../assets/images/family-panel.webp";
 import familyAboutPortrait from "../assets/images/family-about-portrait.webp";
 import familyAboutMain from "../assets/images/family-about-main.webp";
 import familyGrid6 from "../assets/images/family-grid6.webp";
+import legacyWallPrint from "../assets/images/legacy-wall-print.webp";
 import familyEventsHero from "../assets/images/family-events-hero.webp";
 import familyEventsPanel from "../assets/images/family-events-panel.webp";
 
@@ -835,8 +837,8 @@ export const halfSareeImages = {
 
 export const familyImages = {
   pageHero: withDimensions(
-    familyHeroNew,
-    "South Asian family of four in traditional attire at a celebration in Katy TX — NiO Pictures family photography",
+    familyHeroFall,
+    "Young family of three in matching light blue sitting together on grass under autumn trees — NiO Pictures family photography, Katy TX",
   ),
   gridSlot1: withDimensions(
     familyPanel,
@@ -861,6 +863,18 @@ export const familyImages = {
   gridSlot6: withDimensions(
     familyGrid6,
     "Multi-generational family gathered for a housewarming ritual blessing in a Katy TX neighborhood, three generations in traditional dress",
+  ),
+  gridSlot7: withDimensions(
+    familyHeroNew,
+    "South Asian family of four in traditional attire at a celebration in Katy TX — NiO Pictures family photography",
+  ),
+};
+
+/** Pricing-section imagery. Own file (copy), not shared with any page hero. */
+export const pricingImages = {
+  legacyWall: withDimensions(
+    legacyWallPrint,
+    "Illustration of a framed Legacy Collection family portrait: a young family of three in light blue seated under autumn trees",
   ),
 };
 

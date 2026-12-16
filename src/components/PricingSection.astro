@@ -5,6 +5,8 @@
  * Drop into any page: <PricingSection /> (optionally pass an eyebrow/heading).
  */
 import { PACKAGES, ADD_ONS, formatUSD } from "../data/pricing";
+import { Image } from "astro:assets";
+import { pricingImages } from "../content/images.config";
 
 interface Props {
   eyebrow?: string;
@@ -13,6 +15,8 @@ interface Props {
   /** Where the per-card CTA points. Inquiry-first by default. */
   ctaHref?: string;
   ctaLabel?: string;
+  /** Show the framed-print illustration beside the Legacy Collection card. */
+  showWallMock?: boolean;
 }
 
 const {
@@ -21,6 +25,7 @@ const {
   intro = "Every collection is photographed solo, with calm and intention — and delivered as heirlooms made to be revisited for years.",
   ctaHref = "/contact",
   ctaLabel = "Start a Conversation",
+  showWallMock = true,
 } = Astro.props;
 
 const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
@@ -38,6 +43,7 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
 
     <div class="pricing__grid">
       {ordered.map((pkg) => (
+        <>
         <article class:list={["card", { "card--featured": pkg.featured }]}>
           {pkg.featured && <span class="card__flag">Recommended</span>}
 
@@ -78,6 +84,31 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
             {ctaLabel}
           </a>
         </article>
+        {pkg.id === "legacy-collection" && showWallMock && (
+          <figure class="wall">
+            <div class="wall__frame">
+              <div class="wall__mat">
+                <Image
+                  src={pricingImages.legacyWall.img}
+                  alt={pricingImages.legacyWall.alt}
+                  width={768}
+                  widths={[384, 576, 768]}
+                  sizes="(min-width: 60rem) 384px, 70vw"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                  class="wall__photo"
+                />
+              </div>
+            </div>
+            <figcaption class="wall__caption">
+              <span class="wall__eyebrow">Made to hang</span>
+              Illustration of a framed Legacy print — size and finish are
+              discussed when you inquire.
+            </figcaption>
+          </figure>
+        )}
+        </>
       ))}
     </div>
 
@@ -394,6 +425,70 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
     font-family: var(--font-display);
     font-weight: 500;
     font-size: 1.15rem;
+    color: var(--gold);
+  }
+
+  /* ---- Framed-print illustration (sits beside the Legacy card) ---- */
+  .wall {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--border-light);
+    border-radius: 2px;
+    background:
+      radial-gradient(
+        ellipse 60% 55% at 50% 38%,
+        var(--gold-glow),
+        transparent 72%
+      ),
+      linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  }
+  @media (min-width: 60rem) {
+    .wall {
+      grid-column: span 2;
+    }
+  }
+  .wall__frame {
+    padding: clamp(0.5rem, 1.1vw, 0.75rem);
+    background: linear-gradient(145deg, #4a3a2c 0%, #2a1f17 55%, #1c1510 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 22px 34px -14px rgba(0, 0, 0, 0.7),
+      0 6px 12px rgba(0, 0, 0, 0.4);
+  }
+  .wall__mat {
+    padding: clamp(0.85rem, 2vw, 1.3rem);
+    background: #efe9dc;
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 0, 0, 0.2),
+      inset 0 3px 8px rgba(0, 0, 0, 0.28);
+  }
+  .wall__photo {
+    display: block;
+    width: clamp(12rem, 30vw, 24rem);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+  }
+  .wall__caption {
+    max-width: 24rem;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .wall__eyebrow {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
     color: var(--gold);
   }
 
