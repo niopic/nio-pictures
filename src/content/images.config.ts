@@ -874,7 +874,7 @@ export const familyImages = {
 export const pricingImages = {
   legacyWall: withDimensions(
     legacyWallPrint,
-    "Illustration of a framed Legacy Collection family portrait: a young family of three in light blue seated under autumn trees",
+    "Framed Legacy Collection family portrait: a young family of three in light blue seated under autumn trees",
   ),
 };
 
