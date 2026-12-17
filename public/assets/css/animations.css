@@ -50,17 +50,6 @@
   }
 }
 
-@keyframes slideRight {
-  from {
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-  to {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-}
-
 @keyframes shimmer {
   0% {
     background-position: -200% center;

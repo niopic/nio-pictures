@@ -52,14 +52,10 @@ import portfolioVeliorRosePinkPair from "../assets/images/portfolio/portfolio-ve
 import portfolioVeliorRunwayMagenta from "../assets/images/portfolio/portfolio-velior-runway-magenta.webp";
 
 import homeAboutPortrait from "../assets/images/home-about-portrait.webp";
-import homeAboutMain from "../assets/images/home-about-main.webp";
 import homeEventsPanel from "../assets/images/home-events-panel-portrait.webp";
 import homeFamilyPanel from "../assets/images/home-family-panel-tree.webp";
 import homeEventsHero from "../assets/images/home-events-hero.webp";
-import homeFamilyHero from "../assets/images/home-family-hero.webp";
-import homeGridEvents from "../assets/images/home-grid-events.webp";
 import homeGridFamily from "../assets/images/home-grid-family.webp";
-import homeGridPortrait from "../assets/images/home-grid-portrait.webp";
 import homeGridFamilyKiss from "../assets/images/home-grid-family-kiss.webp";
 import homeGridGarba from "../assets/images/home-grid-garba.webp";
 import homeGridVeliorRed from "../assets/images/home-grid-velior-red.webp";

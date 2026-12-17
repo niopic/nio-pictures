@@ -21,21 +21,6 @@
     return stripped === "/index.html" ? "/" : stripped;
   };
 
-  const ensureHomeLink = (container) => {
-    if (!container) return;
-    const hasHome = container.querySelector('a[href="/"]');
-    if (hasHome) return;
-    if (normalizePath(window.location.pathname) === "/") return;
-
-    const homeLink = document.createElement("a");
-    homeLink.href = "/";
-    homeLink.textContent = "Home";
-    container.prepend(homeLink);
-  };
-
-  // ensureHomeLink(document.querySelector('.nav-links'));
-  // ensureHomeLink(document.querySelector('.nav-mobile'));
-
   const runWhenIdle = (callback) => {
     if ("requestIdleCallback" in window) {
       requestIdleCallback(callback, { timeout: 1200 });

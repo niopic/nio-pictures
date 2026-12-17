@@ -42,6 +42,16 @@ const blogPostingLd = JSON.stringify({
   ],
   mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
 });
+
+const breadcrumbLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://niopictures.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://niopictures.com/blog" },
+    { "@type": "ListItem", position: 3, name: "Suited Up at Golden Hour", item: canonical },
+  ],
+});
 ---
 
 <BaseLayout
@@ -62,6 +72,7 @@ const blogPostingLd = JSON.stringify({
       is:inline
       set:html={blogPostingLd}
     ></script>
+    <script type="application/ld+json" is:inline set:html={breadcrumbLd}></script>
   </Fragment>
 
   <a

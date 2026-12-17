@@ -16,17 +16,16 @@ await sharp({
   .toFile("public/apple-touch-icon.png");
 console.log("Generated public/apple-touch-icon.png");
 
-// favicon.svg wrapper pointing at a PNG fallback
-// favicon.png: 64x64 for crisp rendering at 32/16 in browsers
+// favicon-192x192.png: Google Search shows favicons from a square icon that is a multiple of 48px
 await sharp({
-  create: { width: 64, height: 64, channels: 4, background: "#000000" },
+  create: { width: 192, height: 192, channels: 4, background: "#000000" },
 })
   .composite([
     {
-      input: await sharp(src).resize(56, 56, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer(),
+      input: await sharp(src).resize(168, 168, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer(),
       gravity: "centre",
     },
   ])
   .png()
-  .toFile("public/assets/images/favicon.png");
-console.log("Generated public/assets/images/favicon.png");
+  .toFile("public/favicon-192x192.png");
+console.log("Generated public/favicon-192x192.png");
