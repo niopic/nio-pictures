@@ -715,6 +715,107 @@ const filmShowcaseLd = JSON.stringify({
       </a>
     </p>
 
+    <section
+      class="section"
+      style="background: var(--surface); border-top: 1px solid var(--border-light);"
+      aria-label="Featured photography work"
+    >
+      <div class="container">
+        <div class="section-header center reveal">
+          <p class="eyebrow">Selected Work</p>
+          <div class="gold-line center gold-line-animate"></div>
+          <h2 class="display-md">A Glimpse of the Gallery</h2>
+        </div>
+
+        <div class="featured-grid reveal reveal-delay-1">
+          <div class="grid-item">
+            <Image
+              src={homeImages.gridSlot1.img}
+              alt={homeImages.gridSlot1.alt}
+              loading="lazy"
+              width={800}
+              height={600}
+              widths={[400, 800, 1200]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
+              style="background:var(--surface-2)"
+            />
+          </div>
+          <div class="grid-item">
+            <Image
+              src={homeImages.gridSlot2.img}
+              alt={homeImages.gridSlot2.alt}
+              loading="lazy"
+              width={400}
+              height={533}
+              widths={[400, 800]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
+              style="background:var(--surface-2)"
+            />
+          </div>
+          <div class="grid-item">
+            <Image
+              src={homeImages.gridSlot3.img}
+              alt={homeImages.gridSlot3.alt}
+              loading="lazy"
+              width={400}
+              height={533}
+              widths={[400, 800]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
+              style="background:var(--surface-2)"
+            />
+          </div>
+          <div class="grid-item">
+            <Image
+              src={homeImages.gridSlot4.img}
+              alt={homeImages.gridSlot4.alt}
+              loading="lazy"
+              width={400}
+              height={533}
+              widths={[400, 800]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
+              style="background:var(--surface-2)"
+            />
+          </div>
+          <div class="grid-item">
+            <Image
+              src={homeImages.gridSlot5.img}
+              alt={homeImages.gridSlot5.alt}
+              loading="lazy"
+              width={400}
+              height={533}
+              widths={[400, 800]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
+              style="background:var(--surface-2)"
+            />
+          </div>
+          <div class="grid-item">
+            <Image
+              src={homeImages.gridSlot6.img}
+              alt={homeImages.gridSlot6.alt}
+              loading="lazy"
+              width={900}
+              height={600}
+              widths={[450, 900, 1350]}
+              sizes="(max-width: 768px) 100vw, 50vw"
+              quality={90}
+              style="background:var(--surface-2)"
+            />
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top: 3rem;" class="reveal">
+          <a href="/portfolio" class="btn btn-gold-outline btn-arrow" data-cta="gallery_view_full">
+            View Full Gallery
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section" aria-label="Featured client review" style="padding-top: 2rem; padding-bottom: 2rem;">
       <div class="container" style="max-width: 640px;">
         <article class="moment-story-quote testimonial-card reveal">
@@ -1048,107 +1149,6 @@ const filmShowcaseLd = JSON.stringify({
               Our Story
             </a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section
-      class="section"
-      style="background: var(--surface); border-top: 1px solid var(--border-light);"
-      aria-label="Featured photography work"
-    >
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="eyebrow">Selected Work</p>
-          <div class="gold-line center gold-line-animate"></div>
-          <h2 class="display-md">A Glimpse of the Gallery</h2>
-        </div>
-
-        <div class="featured-grid reveal reveal-delay-1">
-          <div class="grid-item">
-            <Image
-              src={homeImages.gridSlot1.img}
-              alt={homeImages.gridSlot1.alt}
-              loading="lazy"
-              width={800}
-              height={600}
-              widths={[400, 800, 1200]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-              style="background:var(--surface-2)"
-            />
-          </div>
-          <div class="grid-item">
-            <Image
-              src={homeImages.gridSlot2.img}
-              alt={homeImages.gridSlot2.alt}
-              loading="lazy"
-              width={400}
-              height={533}
-              widths={[400, 800]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-              style="background:var(--surface-2)"
-            />
-          </div>
-          <div class="grid-item">
-            <Image
-              src={homeImages.gridSlot3.img}
-              alt={homeImages.gridSlot3.alt}
-              loading="lazy"
-              width={400}
-              height={533}
-              widths={[400, 800]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-              style="background:var(--surface-2)"
-            />
-          </div>
-          <div class="grid-item">
-            <Image
-              src={homeImages.gridSlot4.img}
-              alt={homeImages.gridSlot4.alt}
-              loading="lazy"
-              width={400}
-              height={533}
-              widths={[400, 800]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-              style="background:var(--surface-2)"
-            />
-          </div>
-          <div class="grid-item">
-            <Image
-              src={homeImages.gridSlot5.img}
-              alt={homeImages.gridSlot5.alt}
-              loading="lazy"
-              width={400}
-              height={533}
-              widths={[400, 800]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-              style="background:var(--surface-2)"
-            />
-          </div>
-          <div class="grid-item">
-            <Image
-              src={homeImages.gridSlot6.img}
-              alt={homeImages.gridSlot6.alt}
-              loading="lazy"
-              width={900}
-              height={600}
-              widths={[450, 900, 1350]}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              quality={90}
-              style="background:var(--surface-2)"
-            />
-          </div>
-        </div>
-
-        <div style="text-align:center; margin-top: 3rem;" class="reveal">
-          <a href="/portfolio" class="btn btn-gold-outline btn-arrow" data-cta="gallery_view_full">
-            View Full Gallery
-          </a>
         </div>
       </div>
     </section>
