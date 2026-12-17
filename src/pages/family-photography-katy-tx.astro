@@ -36,75 +36,53 @@ const familyHeroImageLd = JSON.stringify({
 const legacyPkg = PACKAGES.find((p) => p.id === "legacy-collection")!;
 const legacyPrice = formatUSD(packageFrom(legacyPkg));
 
+const familyFaqs = [
+  {
+    q: `What is heirloom family photography?`,
+    a: `Heirloom family photography focuses on creating timeless, emotionally authentic portraits designed to be treasured - and eventually passed down - for generations. Rather than stiff posed shots, the goal is to capture genuine moments: the laughter, the quiet glances, the real connections that make your family yours. Images are delivered at full resolution and available to order as wall art, framed prints, and keepsake albums.`,
+  },
+  {
+    q: `How much does a family photography session cost?`,
+    a: `The Legacy Collection starts at ${legacyPrice} for a ${legacyPkg.coverage}. Every session includes ${legacyPkg.deliverables.join(", ")}. No hidden fees. See the pricing section below for full details and add-ons.`,
+  },
+  {
+    q: `Can we order prints, wall art, and albums?`,
+    a: `Absolutely - and this is the heart of what heirloom photography is about. Every session comes with access to my Pixieset print store where you can order premium framed prints, large-format wall art, canvas gallery wraps, and handcrafted 10x10 keepsake albums. These are archival-quality products built to last decades. You can browse and order directly from your private gallery after your session.`,
+  },
+  {
+    q: `Where do you photograph family sessions?`,
+    a: `Sessions are available at outdoor locations across Katy, Fulshear, Cypress, Sugar Land, Richmond, and Houston TX - local parks, nature trails, lakefronts, and open fields. In-home lifestyle sessions are also available for families who prefer a natural, everyday setting. Palanivel will help you choose the right location based on your family's style and the look you are going for.`,
+  },
+  {
+    q: `When will I receive my photos?`,
+    a: `Photos from the Legacy Collection are delivered within ${formatTurnaroundFull(legacyPkg.photoTurnaround)}. You will receive a link to your private Pixieset gallery where you can view, download, share, and order prints - all in one place. Rush delivery may be available for select sessions; contact me to discuss.`,
+  },
+  {
+    q: `What should we wear?`,
+    a: `Coordinated but not matching tends to photograph best. Choose two or three colors across the family - navy, cream, olive, soft grays, and earth tones all work beautifully in the warm Texas light. Solid colors photograph better than bold patterns. Comfort always comes first, and traditional or cultural clothing is absolutely welcome - those details add genuine warmth and character to portraits. Palanivel is happy to guide you during booking.`,
+  },
+  {
+    q: `Can we bring our pets?`,
+    a: `Yes - pets are absolutely welcome and often bring the most joyful, unscripted moments to a session. Bring a leash, a few treats, and give them a quick brush beforehand. I will build time into the session for both posed and candid moments so your pet feels as relaxed as everyone else.`,
+  },
+  {
+    q: `Do you photograph South Asian or Indian family sessions?`,
+    a: `Yes — this is a specialty. Palanivel has deep familiarity with South Asian and Indian family dynamics, traditions, and attire. He understands the significance of multi-generational portraits, the layered details of cultural dress, and the joyful chaos that makes these sessions so meaningful. Traditional clothing is absolutely welcome — it adds warmth and character that no styled shoot can replicate.`,
+  },
+  {
+    q: `Do you work with families of all cultural backgrounds?`,
+    a: `Absolutely. Palanivel's approach is culturally adaptable and he has worked with families from many different backgrounds across Katy and Houston. He has a particular appreciation for South Asian and Indian family traditions - and he warmly welcomes every family, regardless of background.`,
+  },
+];
+
 const familyFaqLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is heirloom family photography?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Heirloom family photography focuses on creating timeless, emotionally authentic portraits designed to be treasured and passed down for generations. Rather than stiff posed shots, we capture genuine moments - laughter, connection, and the real personality of your family. Images are delivered at full resolution and available to order as wall art, framed prints, and keepsake albums.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How much does a family photography session cost in Katy TX?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `Family portrait sessions start at ${legacyPrice} for the Legacy Collection — a ${legacyPkg.coverage}. Includes ${legacyPkg.deliverables.join(", ")}. No hidden fees. See our pricing section for full details including add-ons.`,
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can we order prints, wall art, and albums from our session?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes - every session includes access to our Pixieset print store where you can order premium framed prints, large-format wall art, canvas gallery wraps, and handcrafted keepsake albums. These are archival-quality products built to last decades, and are the heart of what heirloom photography is about. Order directly from your private gallery after your session at niopictures.pixieset.com.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where do you photograph family sessions in Katy TX?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sessions are available at outdoor locations across Katy, Fulshear, Cypress, Sugar Land, Richmond, and Houston TX - local parks, nature trails, lakefronts, and open fields. In-home lifestyle sessions are also available. Palanivel will help you choose the right location based on your family's style and vision.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "When will I receive my family photos?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `Photos from the Legacy Collection are delivered within ${formatTurnaroundFull(legacyPkg.photoTurnaround)}. You'll receive a private Pixieset gallery link where you can view, download, share, and order prints. Rush delivery may be available on request.`,
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What should we wear for family photos?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Coordinated but not matching tends to photograph best. Choose two or three colors - navy, cream, olive, soft grays, and earth tones all work beautifully in the warm Texas light. Solid colors photograph better than bold patterns. Traditional or cultural clothing is absolutely welcome. Palanivel is happy to guide you during booking.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can we bring our pets to the family session?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes - pets are welcome and often bring the most joyful moments to a session. Bring a leash, a few treats, and give them a quick brush beforehand. We build time into the session for both posed and candid moments so your pet feels comfortable too.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you photograph families of all cultural backgrounds?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Absolutely. Palanivel's approach is culturally adaptable and he has worked with families from many backgrounds across Katy and Houston. He has a particular appreciation for South Asian and Indian family traditions, and warmly welcomes every family regardless of background.",
-      },
-    },
-  ],
+  mainEntity: familyFaqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 });
 ---
 
@@ -646,165 +624,20 @@ const familyFaqLd = JSON.stringify({
           style="display:flex; flex-direction:column; gap:0;"
           class="reveal reveal-delay-1"
         >
-          <details
-            style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;"
-            open
-          >
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              What is heirloom family photography?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Heirloom family photography focuses on creating timeless,
-              emotionally authentic portraits designed to be treasured - and
-              eventually passed down - for generations. Rather than stiff posed
-              shots, the goal is to capture genuine moments: the laughter, the
-              quiet glances, the real connections that make your family yours.
-              Images are delivered at full resolution and available to order as
-              wall art, framed prints, and keepsake albums.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              How much does a family photography session cost?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <div style="margin-top:1rem; padding-right:2rem;">
-              <p class="body-sm" style="margin-bottom:0.75rem;">
-                The Legacy Collection starts at{" "}
-                <strong style="color:var(--cream);">{legacyPrice}</strong> for a{" "}
-                {legacyPkg.coverage}. Every session includes{" "}
-                {legacyPkg.deliverables.join(", ")}. No hidden fees. See the
-                pricing section below for full details and add-ons.
-              </p>
-            </div>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Can we order prints, wall art, and albums?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Absolutely - and this is the heart of what heirloom photography is
-              about. Every session comes with access to my Pixieset print store
-              where you can order premium framed prints, large-format wall art,
-              canvas gallery wraps, and handcrafted 10x10 keepsake albums. These
-              are archival-quality products built to last decades. You can
-              browse and order directly from your private gallery after your
-              session.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Where do you photograph family sessions?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Sessions are available at outdoor locations across Katy, Sugar
-              Land, Houston, Cypress, and Richmond TX - local parks, nature
-              trails, lakefronts, and open fields. In-home lifestyle sessions
-              are also available for families who prefer a natural, everyday
-              setting. Palanivel will help you choose the right location based
-              on your family's style and the look you are going for.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              When will I receive my photos?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Photos from the Legacy Collection are delivered within{" "}
-              {formatTurnaroundFull(legacyPkg.photoTurnaround)}. You will
-              receive a link to your private Pixieset gallery where you can
-              view, download, share, and order prints - all in one place. Rush
-              delivery may be available for select sessions; contact me to
-              discuss.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              What should we wear?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Coordinated but not matching tends to photograph best. Choose two
-              or three colors across the family - navy, cream, olive, soft
-              grays, and earth tones all work beautifully in the warm Texas
-              light. Solid colors photograph better than bold patterns. Comfort
-              always comes first, and traditional or cultural clothing is
-              absolutely welcome - those details add genuine warmth and
-              character to portraits. Palanivel is happy to guide you during
-              booking.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Can we bring our pets?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes - pets are absolutely welcome and often bring the most joyful,
-              unscripted moments to a session. Bring a leash, a few treats, and
-              give them a quick brush beforehand. I will build time into the
-              session for both posed and candid moments so your pet feels as
-              relaxed as everyone else.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you photograph South Asian or Indian family sessions?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes — this is a specialty. Palanivel has deep familiarity with
-              South Asian and Indian family dynamics, traditions, and attire. He
-              understands the significance of multi-generational portraits, the
-              layered details of cultural dress, and the joyful chaos that makes
-              these sessions so meaningful. Traditional clothing is absolutely
-              welcome — it adds warmth and character that no styled shoot can
-              replicate.
-            </p>
-          </details>
-
-          <details style="padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you work with families of all cultural backgrounds?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Absolutely. Palanivel's approach is culturally adaptable and he
-              has worked with families from many different backgrounds across
-              Katy and Houston. He has a particular appreciation for South Asian
-              and Indian family traditions - and he warmly welcomes every
-              family, regardless of background.
-            </p>
-          </details>
+          {familyFaqs.map((f, i) => (
+            <details
+              style={i < familyFaqs.length - 1 ? "border-bottom:1px solid var(--border-light); padding: 1.5rem 0;" : "padding: 1.5rem 0;"}
+              open={i === 0}
+            >
+              <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                {f.q}
+                <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
+                  +
+                </span>
+              </summary>
+              <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

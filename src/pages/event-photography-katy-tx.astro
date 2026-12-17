@@ -18,75 +18,49 @@ const signatureGala = PACKAGES.find((p) => p.id === "signature-gala")!;
 const siteUrl = "https://niopictures.com";
 const eventHeroImagePath = eventsImages.pageHero.img.src;
 const eventHeroImageUrl = `${siteUrl}${eventHeroImagePath}`;
+const eventFaqs = [
+  {
+    q: `Do you photograph Indian and South Asian events in Katy TX?`,
+    a: `Yes. NiO Pictures specializes in Indian and South Asian cultural events - garba nights, sangeet, receptions, birthday milestones, and community celebrations throughout Katy, Houston, and Sugar Land, TX.`,
+  },
+  {
+    q: `How far in advance should I book event photography?`,
+    a: `I recommend booking at least 4-6 weeks ahead for private events, and 2-3 months for larger corporate events or cultural celebrations to secure your date.`,
+  },
+  {
+    q: `Do you cover events in Houston and Sugar Land, not just Katy?`,
+    a: `Absolutely. NiO Pictures is based in Katy TX but actively serves Houston, Sugar Land, and Richmond for all event types - corporate, private, and cultural.`,
+  },
+  {
+    q: `What is included in event photography coverage?`,
+    a: `Coverage starts at ${formatCoverageHours(intimateGathering.coverageHours)} with the Intimate Gathering, ${formatCoverageHours(heritageSession.coverageHours)} with the Heritage Session, and up to ${formatCoverageHours(signatureGala.coverageHours)} with the Signature Gala — every package includes professionally edited images in my cinematic style and delivery via a private online gallery. Additional coverage hours are available — contact me for custom quotes.`,
+  },
+  {
+    q: `Are you available on weekends and weeknights?`,
+    a: `Yes. NiO Pictures offers photography sessions on weekends and weeknight evenings throughout Katy, Houston, Sugar Land, and Richmond TX.`,
+  },
+  {
+    q: `Do you photograph Seemantham, Namkaran, or Mundan ceremonies?`,
+    a: `Yes. Alongside rice-feeding ceremonies (Annaprashan), we photograph Seemantham (Godh Bharai, Valaikappu), Namkaran naming ceremonies, and Mundan first-haircut ceremonies throughout Katy, Houston, Sugar Land, and Richmond.`,
+  },
+  {
+    q: `Do you photograph Sashthipoorthi or anniversary celebrations?`,
+    a: `Yes. We photograph Sashthipoorthi (60th), Bhimaratha Shanti (70th), Sadabhishekam (80th), and 25th/50th wedding anniversary celebrations throughout the Katy and greater Houston area.`,
+  },
+  {
+    q: `Do you photograph Upanayanam or thread ceremonies?`,
+    a: `Yes. We photograph Upanayanam (Janeu, Poonal) sacred thread ceremonies. These often run longer than other milestones - the Signature Gala package is typically recommended.`,
+  },
+];
+
 const faqLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Do you photograph Indian and South Asian events in Katy TX?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. NiO Pictures specializes in Indian and South Asian cultural events including garba nights, sangeet, receptions, birthday milestones, and community celebrations throughout Katy, Houston, and Sugar Land, TX.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How far in advance should I book event photography in Katy TX?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We recommend booking at least 4-6 weeks in advance for private events, and 2-3 months ahead for larger corporate events or cultural celebrations to secure your preferred date.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you cover events in Houston and Sugar Land, not just Katy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Absolutely. NiO Pictures is based in Katy TX but actively serves Houston, Sugar Land, and Richmond for all types of events - corporate, private, and cultural.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is included in event photography coverage?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `Coverage starts at ${formatCoverageHours(intimateGathering.coverageHours)} with the Intimate Gathering, ${formatCoverageHours(heritageSession.coverageHours)} with the Heritage Session, and up to ${formatCoverageHours(signatureGala.coverageHours)} with the Signature Gala — every package includes professionally edited images in my cinematic style and delivery via a private online gallery. Additional coverage hours are available — contact me for custom quotes.`,
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Are you available on weekends and weeknights for events?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. NiO Pictures offers photography sessions on weekends and weeknight evenings throughout the Katy, Houston, Sugar Land, and Richmond areas.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you photograph baby and childhood milestone ceremonies like Seemantham, Namkaran, or Mundan?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. In addition to rice-feeding ceremonies (Annaprashan), NiO Pictures photographs Seemantham (also called Godh Bharai or Valaikappu), Namkaran naming ceremonies (Namakarana, Barasala), and Mundan (Chudakarana) first-haircut ceremonies for families throughout Katy, Houston, Sugar Land, and Richmond.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you photograph milestone birthdays like Sashthipoorthi or wedding anniversary celebrations?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. NiO Pictures photographs Sashthipoorthi (60th birthday), Bhimaratha Shanti (70th), Sadabhishekam (80th), and 25th and 50th wedding anniversary celebrations throughout the Katy and greater Houston area.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you photograph Upanayanam or thread ceremonies?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: `Yes. NiO Pictures photographs Upanayanam (also called Janeu or Poonal) sacred thread ceremonies for families in Katy and greater Houston. These ceremonies often run longer than other milestones - the ${signatureGala.name.replace(/^The /, "")} package is typically recommended, with additional coverage hours available.`,
-      },
-    },
-  ],
+  mainEntity: eventFaqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 });
 const eventHeroImageLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -663,129 +637,20 @@ const highlightFilmLd = JSON.stringify({
           style="display:flex; flex-direction:column; gap:0;"
           class="reveal reveal-delay-1"
         >
-          <details
-            style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;"
-            open
-          >
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you photograph Indian and South Asian events in Katy TX?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes. NiO Pictures specializes in Indian and South Asian cultural
-              events - garba nights, sangeet, receptions, birthday milestones,
-              and community celebrations throughout Katy, Houston, and Sugar
-              Land, TX.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              How far in advance should I book event photography?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              I recommend booking at least 4-6 weeks ahead for private events,
-              and 2-3 months for larger corporate events or cultural
-              celebrations to secure your date.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you cover events in Houston and Sugar Land, not just Katy?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Absolutely. NiO Pictures is based in Katy TX but actively serves
-              Houston, Sugar Land, and Richmond for all event types - corporate,
-              private, and cultural.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              What is included in event photography coverage?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Coverage starts at{" "}
-              {formatCoverageHours(intimateGathering.coverageHours)} with the
-              Intimate Gathering,{" "}
-              {formatCoverageHours(heritageSession.coverageHours)} with the
-              Heritage Session, and up to{" "}
-              {formatCoverageHours(signatureGala.coverageHours)} with the
-              Signature Gala — every package includes professionally edited
-              images in my cinematic style and delivery via a private online
-              gallery. Additional coverage hours are available — contact me for
-              custom quotes.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Are you available on weekends and weeknights?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes. NiO Pictures offers photography sessions on weekends and
-              weeknight evenings throughout Katy, Houston, Sugar Land, and
-              Richmond TX.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you photograph Seemantham, Namkaran, or Mundan ceremonies?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes. Alongside rice-feeding ceremonies (Annaprashan), we
-              photograph Seemantham (Godh Bharai, Valaikappu), Namkaran naming
-              ceremonies, and Mundan first-haircut ceremonies throughout Katy,
-              Houston, Sugar Land, and Richmond.
-            </p>
-          </details>
-
-          <details style="border-bottom:1px solid var(--border-light); padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you photograph Sashthipoorthi or anniversary celebrations?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes. We photograph Sashthipoorthi (60th), Bhimaratha Shanti
-              (70th), Sadabhishekam (80th), and 25th/50th wedding anniversary
-              celebrations throughout the Katy and greater Houston area.
-            </p>
-          </details>
-
-          <details style="padding: 1.5rem 0;">
-            <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-              Do you photograph Upanayanam or thread ceremonies?
-              <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
-                +
-              </span>
-            </summary>
-            <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">
-              Yes. We photograph Upanayanam (Janeu, Poonal) sacred thread
-              ceremonies. These often run longer than other milestones - the
-              Signature Gala package is typically recommended.
-            </p>
-          </details>
+          {eventFaqs.map((f, i) => (
+            <details
+              style={i < eventFaqs.length - 1 ? "border-bottom:1px solid var(--border-light); padding: 1.5rem 0;" : "padding: 1.5rem 0;"}
+              open={i === 0}
+            >
+              <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                {f.q}
+                <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
+                  +
+                </span>
+              </summary>
+              <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
