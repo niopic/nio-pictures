@@ -330,6 +330,28 @@ const extraHead = `<script type="application/ld+json">
                 bookings, use the direct booking link above.
               </p>
             </form>
+            <script is:inline>
+              (function () {
+                function preselect() {
+                  try {
+                    if (!/[?&]type=private-commission(&|$)/.test(window.location.search)) return;
+                    var form = document.getElementById("contact-form");
+                    if (!form) return;
+                    var opt = form.querySelector('select[name="subject"] option[value="private-commission"]');
+                    if (opt) {
+                      opt.selected = true;
+                      opt.parentNode.value = "private-commission";
+                    }
+                    var msg = form.querySelector('textarea[name="message"]');
+                    if (msg) {
+                      msg.placeholder = "Which commission you have in mind, your dates and location, and any privacy or NDA needs…";
+                    }
+                  } catch (e) {}
+                }
+                preselect();
+                window.addEventListener("pageshow", preselect);
+              })();
+            </script>
           </div>
 
           <!-- Direct Booking CTA below form -->
