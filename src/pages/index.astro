@@ -13,7 +13,6 @@ import {
   formatTurnaroundFull,
   priceFrom,
   priceTo,
-  DIWALI_MINI,
 } from "../data/pricing";
 
 const [optimizedEventsPanel, optimizedFamilyPanel] = await Promise.all([
@@ -96,7 +95,7 @@ const filmShowcaseLd = JSON.stringify({
   ogImage="https://niopictures.com/assets/images/og-home.webp"
   deferComponentsCss={true}
 >
-  <fragment slot="head">
+  <Fragment slot="head">
     <style is:inline>
       :root {
         --black: #161412;
@@ -525,7 +524,7 @@ const filmShowcaseLd = JSON.stringify({
         ],
       })}
     ></script>
-  </fragment>
+  </Fragment>
 
   <a
     href="#main-content"
@@ -721,7 +720,7 @@ const filmShowcaseLd = JSON.stringify({
       style="text-align:center; padding: 1.25rem var(--gutter) 0; color: var(--muted);"
     >
       Also available:{" "}
-      <a href="/event-photography-katy-tx" style="color: var(--gold);" data-cta="text_corporate_link">
+      <a href="/corporate-photography-katy-tx" style="color: var(--gold);" data-cta="text_corporate_link">
         Corporate &amp; Brand Photography →
       </a>
     </p>
@@ -804,7 +803,7 @@ const filmShowcaseLd = JSON.stringify({
             <article class="hybrid-card">
               <p class="hybrid-pill">✦ Designed for milestone days</p>
               <h3 style="font-family: var(--font-display); font-size: 1.15rem; color: var(--cream); margin-bottom: 0.35rem;">
-                Designed for milestone moments
+                From sangeet to baby blessings
               </h3>
               <p class="body-sm" style="color: var(--muted);">
                 Perfect for sangeet, receptions, baby blessings, and family
@@ -894,8 +893,8 @@ const filmShowcaseLd = JSON.stringify({
             <div class="step-number">02</div>
             <h3 class="display-sm">Day-Of Coverage</h3>
             <p class="body-sm">
-              I arrive early, stay late, and cover every moment with a
-              cinematic, candid eye.
+              I arrive early to learn the space and the light, then cover
+              the day as it unfolds.
             </p>
           </div>
           <div class="process-step">
@@ -923,31 +922,6 @@ const filmShowcaseLd = JSON.stringify({
     </section>
 
     <PricingSection />
-
-    <section
-      class="section"
-      aria-label="Diwali Mini Sessions"
-      style="background: var(--surface); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);"
-    >
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="eyebrow">Limited Time</p>
-          <div class="gold-line center gold-line-animate"></div>
-          <h2 class="display-md">{DIWALI_MINI.name}</h2>
-          <p
-            class="body-lg"
-            style="color: var(--muted); max-width: 480px; margin: 0 auto 2rem;"
-          >
-            {formatUSD(DIWALI_MINI.price)} · {DIWALI_MINI.bookingNote}
-          </p>
-        </div>
-        <div style="text-align:center;" class="reveal reveal-delay-1">
-          <a href="/diwali-mini-sessions" class="btn btn-gold-outline btn-arrow" data-cta="diwali_promo">
-            See Diwali Mini Sessions
-          </a>
-        </div>
-      </div>
-    </section>
 
     <section
       class="section"
@@ -1333,7 +1307,7 @@ const filmShowcaseLd = JSON.stringify({
           <em style="font-style:italic; color:var(--gold);">Unforgettable</em>
         </h2>
         <p class="body-lg" style="max-width: 420px; margin: 0 auto 2.5rem;">
-          Sessions available in Katy, Houston, Sugar Land, and Richmond, TX.
+          Sessions available in Katy, Fulshear, Cypress, Sugar Land, Richmond, and Houston, TX.
         </p>
         <p
           class="body-sm"

@@ -37,7 +37,7 @@ const businessSchema = {
   email: "niopictureskaty@gmail.com",
   founder: { "@type": "Person", name: "Palanivel" },
   priceRange: "$$$",
-  paymentAccepted: "Cash, Credit Card, Venmo",
+  paymentAccepted: "Zelle, Venmo, PayPal",
   currenciesAccepted: "USD",
   address: {
     "@type": "PostalAddress",
@@ -101,13 +101,6 @@ const businessSchema = {
       ...extraProfiles,
     ]),
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "5.0",
-    reviewCount: "16",
-    bestRating: "5",
-    worstRating: "1",
-  },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
