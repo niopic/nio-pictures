@@ -424,11 +424,11 @@ export const portfolioImages: PortfolioImage[] = [
   {
     key: "portfolio-family-goldenhour",
     img: portfolioFamilyGoldenhour,
-    alt: "Outdoor family photography in golden hour light for a Katy TX family near Houston",
+    alt: "Family in traditional attire with marigold garlands, a kalash and framed deities, gathered outside their new home for a griha pravesham in Katy TX",
     category: "family-photography",
-    label: "Golden Hour Portraits",
+    label: "Griha Pravesham Welcome",
     caption:
-      "Golden hour family photography with the kind of warm, unforced light Houston-area families ask for by name.",
+      "The whole family at the door of their new home, garlands on and the kalash in hand, before the griha pravesham begins.",
     link: "/family-photography-katy-tx",
     linkText: "See Family Work",
   },

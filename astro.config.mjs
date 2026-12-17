@@ -3,7 +3,12 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://niopictures.com",
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // privacy and terms are noindex, so keep them out of the sitemap
+      filter: (page) => !/\/(privacy|terms)\/?$/.test(page),
+    }),
+  ],
   trailingSlash: "never",
   devToolbar: {
     enabled: false,
