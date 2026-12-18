@@ -112,15 +112,9 @@ const highlightFilmLd = JSON.stringify({
   title="Event Photographer in Katy, TX | NiO Pictures"
   description="Event photography in Katy, TX for housewarmings, half-saree ceremonies, milestone birthdays and private parties across Greater Houston. Photos in 7 days."
   canonical="https://niopictures.com/event-photography-katy-tx"
-  ogImage="https://niopictures.com/assets/images/events-hero.webp"
+  ogImage={eventHeroImageUrl}
 >
   <Fragment slot="head">
-    <link
-      rel="preload"
-      as="image"
-      href={eventHeroImagePath}
-      fetchpriority="high"
-    />
 
     <script
       type="application/ld+json"
@@ -549,7 +543,7 @@ const highlightFilmLd = JSON.stringify({
         <div class="section-header center reveal">
           <p class="eyebrow">How It Works</p>
           <div class="gold-line center gold-line-animate"></div>
-          <h2 class="display-md">Simple. Seamless. Stunning.</h2>
+          <h2 class="display-md">Four steps, one photographer, photos in 7 days.</h2>
         </div>
 
         <div class="process-steps reveal reveal-delay-1">

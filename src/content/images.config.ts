@@ -76,9 +76,9 @@ import halfSareeFatherDaughter from "../assets/images/halfsaree-father-daughter.
 import halfSareeArmrestPortrait from "../assets/images/halfsaree-armrest-portrait.webp";
 
 import eventsHero from "../assets/images/events-hero.webp";
-import eventsPanel from "../assets/images/events-panel.webp";
-import eventsAboutPortrait from "../assets/images/events-about-portrait.webp";
-import eventsAboutMain from "../assets/images/events-about-main.webp";
+import eventsGridCakeFeeding from "../assets/images/events-grid-cake-feeding.webp";
+import eventsGridCakeCutting from "../assets/images/story-first-birthday-1.webp";
+import eventsGridCupcakes from "../assets/images/blog-dewberry-bday-cupcakes.webp";
 import eventsAboutMain2 from "../assets/images/events-about-main-2.webp";
 import eventsFamilyHero from "../assets/images/events-family-hero.webp";
 import eventsFamilyPanel from "../assets/images/events-family-panel.webp";
@@ -740,20 +740,20 @@ export const eventsImages = {
     "Couple portrait photography under string lights at a Houston-area evening celebration",
   ),
   gridSlot1: withDimensions(
-    eventsPanel,
-    "Candid cake-cutting photography at a Katy TX milestone birthday celebration with family gathered close",
+    eventsGridCakeFeeding,
+    "Father feeding his one-year-old son his first taste of birthday cake at an outdoor first birthday picnic near Katy TX",
   ),
   gridSlot2: withDimensions(
     eventsFamilyPanel,
     "Couple portrait photography at a Houston-area home entryway during a festive celebration",
   ),
   gridSlot3: withDimensions(
-    eventsAboutPortrait,
-    "Group portrait of friends in colorful kurtas at a Houston-area evening celebration",
+    eventsGridCakeCutting,
+    "Parents cutting a space-themed first birthday cake with their baby son on a picnic blanket under a backlit tree",
   ),
   gridSlot4: withDimensions(
-    eventsAboutMain,
-    "Floral decor detail photography styled for a Katy TX celebration with soft bokeh lighting",
+    eventsGridCupcakes,
+    "Christmas birthday cupcakes with red and blue frosting, a glitter reindeer topper and a Christmas tree topper",
   ),
   gridSlot5: withDimensions(
     eventsFamilyHero,
