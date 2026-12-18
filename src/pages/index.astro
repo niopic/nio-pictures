@@ -86,6 +86,50 @@ const filmShowcaseLd = JSON.stringify({
     target: "https://youtu.be/y5wZ-k30vBw",
   },
 });
+
+// Homepage FAQ: one list drives both the visible FAQ section and the FAQPage schema.
+const eventTurn = formatTurnaroundFull(PACKAGES.find((p) => p.id === "heritage-session")!.photoTurnaround);
+const familyTurn = formatTurnaroundFull(PACKAGES.find((p) => p.id === "legacy-collection")!.photoTurnaround);
+const filmTurn = formatTurnaroundFull(heritageFilmTier.turnaround!);
+const homeFaqs = [
+  {
+    q: `What areas do you serve?`,
+    a: `I'm based in Katy, TX, and photograph across Katy, Fulshear, Cypress, Sugar Land, Richmond and Houston. Weekend and weeknight sessions are available.`,
+  },
+  {
+    q: `Do you photograph South Asian celebrations?`,
+    a: `Yes, they're my specialty: housewarmings (griha pravesham), half-saree ceremonies, milestone birthdays, Diwali gatherings and other cultural events. I also photograph family portraits and private celebrations for families of every background.`,
+  },
+  {
+    q: `Do you work alone?`,
+    a: `Yes. I photograph every session and event myself, with no second shooter or crew, and I choose and edit every image myself too.`,
+  },
+  {
+    q: `What's included in a photography package?`,
+    a: `Packages range from ${formatUSD(priceFrom())} to ${formatUSD(priceTo())}. Every package includes professionally edited high-resolution photos with full usage rights and a private online gallery. The Heritage Session and Signature Gala can also include a 3- or 4-minute highlight film.`,
+  },
+  {
+    q: `How long does it take to receive my photos?`,
+    a: `${eventTurn === familyTurn ? `Photos are delivered within ${eventTurn}.` : `Event photos are delivered within ${eventTurn} and family portraits within ${familyTurn}.`} If you add a highlight film, it arrives separately, typically within ${filmTurn}, to allow time for editing and sound design.`,
+  },
+  {
+    q: `How do I book?`,
+    a: `Tap Check My Date and tell me about your celebration. We talk through your plans and timeline, then I confirm your date.`,
+  },
+  {
+    q: `How do I pay?`,
+    a: `I accept Zelle, Venmo and PayPal.`,
+  },
+];
+const homeFaqLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeFaqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+});
 ---
 
 <BaseLayout
@@ -459,52 +503,7 @@ const filmShowcaseLd = JSON.stringify({
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: [
-          {
-            "@type": "Question",
-            name: "What areas do you serve?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "NiO Pictures is based in Katy, TX and serves the greater Houston area, including Katy, Fulshear, Cypress, Sugar Land, Richmond, and Houston. Weekend and weeknight sessions available.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "Do you photograph South Asian celebrations?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Yes. NiO Pictures specializes in South Asian celebrations including housewarmings (Grihapravesam), half-saree ceremonies, milestone birthdays, Diwali celebrations, and other cultural events.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "What's included in a photography package?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Packages range from ${formatUSD(priceFrom())} to ${formatUSD(priceTo())}. Every package includes professionally edited high-resolution photos with full usage rights and a private online gallery. Event photo delivery is within ${formatTurnaroundFull(PACKAGES.find((p) => p.id === "heritage-session")!.photoTurnaround)}, family portrait sessions within ${formatTurnaroundFull(PACKAGES.find((p) => p.id === "legacy-collection")!.photoTurnaround)}; cinematic film add-ons deliver in about ${formatTurnaroundFull(heritageFilmTier.turnaround!)}.`,
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How do I book a session?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: "Start a conversation through our contact page, and we'll discuss your celebration, vision, and timeline before confirming your date.",
-            },
-          },
-          {
-            "@type": "Question",
-            name: "How long does it take to receive my photos?",
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: `Event photography is delivered within ${formatTurnaroundFull(PACKAGES.find((p) => p.id === "heritage-session")!.photoTurnaround)}. Family portrait sessions are delivered within ${formatTurnaroundFull(PACKAGES.find((p) => p.id === "legacy-collection")!.photoTurnaround)}. If you've added a cinematic highlight film, that's delivered separately, typically within ${formatTurnaroundFull(heritageFilmTier.turnaround!)}, to allow time for sound design and editing.`,
-            },
-          },
-        ],
-      })}
+      set:html={homeFaqLd}
     ></script>
   </Fragment>
 
@@ -1185,6 +1184,35 @@ const filmShowcaseLd = JSON.stringify({
           >
             Read more reviews on Google →
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-label="Frequently asked questions">
+      <div class="container" style="max-width: 820px;">
+        <div class="section-header center reveal">
+          <p class="eyebrow">Common Questions</p>
+          <div class="gold-line center gold-line-animate"></div>
+          <h2 class="display-md">Questions, Answered</h2>
+        </div>
+        <div
+          style="display:flex; flex-direction:column; gap:0;"
+          class="reveal reveal-delay-1"
+        >
+          {homeFaqs.map((f, i) => (
+            <details
+              style={i < homeFaqs.length - 1 ? "border-bottom:1px solid var(--border-light); padding: 1.5rem 0;" : "padding: 1.5rem 0;"}
+              open={i === 0}
+            >
+              <summary style="cursor:pointer; font-family:var(--font-display); font-size:1.15rem; font-weight:400; color:var(--cream); list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                {f.q}
+                <span style="color:var(--gold); font-size:1.2rem; flex-shrink:0;">
+                  +
+                </span>
+              </summary>
+              <p class="body-sm" style="margin-top:1rem; padding-right:2rem;">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
