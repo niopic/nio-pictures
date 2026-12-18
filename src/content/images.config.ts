@@ -83,15 +83,18 @@ import eventsAboutMain2 from "../assets/images/events-about-main-2.webp";
 import eventsFamilyHero from "../assets/images/events-family-hero.webp";
 import eventsFamilyPanel from "../assets/images/events-family-panel.webp";
 
-import familyHeroNew from "../assets/images/family-hero-new.webp";
 import familyHeroFall from "../assets/images/family-hero-fall.webp";
-import familyPanel from "../assets/images/family-panel.webp";
+import familyCollageCrawl from "../assets/images/family-collage-crawl.webp";
+import familyGridMomLaugh from "../assets/images/family-grid-mom-laugh.webp";
+import familyGridDadSalute from "../assets/images/family-grid-dad-salute.webp";
+import familyGridFlowersPortrait from "../assets/images/family-grid-flowers-portrait.webp";
+import familyGoldenHour from "../assets/images/blog-dewberry-bday-mom-daughter-golden.webp";
+import familyThreeGenerations from "../assets/images/blog-dewberry-bday-grandparents.webp";
+import familyStringLights from "../assets/images/blog-dewberry-bday-string-lights.webp";
 import familyAboutPortrait from "../assets/images/family-about-portrait.webp";
 import familyAboutMain from "../assets/images/family-about-main.webp";
-import familyGrid6 from "../assets/images/family-grid6.webp";
 import legacyWallPrint from "../assets/images/legacy-wall-print.webp";
-import familyEventsHero from "../assets/images/family-events-hero.webp";
-import familyEventsPanel from "../assets/images/family-events-panel.webp";
+
 
 import aboutMain from "../assets/images/about-main.webp";
 
@@ -840,33 +843,41 @@ export const familyImages = {
     familyHeroFall,
     "Young family of three in matching light blue sitting together on grass under autumn trees — NiO Pictures family photography, Katy TX",
   ),
+  aboutTall: withDimensions(
+    familyCollageCrawl,
+    "Baby boy in a light gray suit crawling toward the camera while his smiling parents sit behind him, family session near Katy TX",
+  ),
+  aboutSmall1: withDimensions(
+    familyThreeGenerations,
+    "Grandmother, granddaughter and grandfather smiling together in warm evening light, three-generation family portrait near Katy TX",
+  ),
+  aboutSmall2: withDimensions(
+    familyAboutPortrait,
+    "Family portrait on an indoor staircase in Katy TX, parents with teenage son and young daughter in traditional attire",
+  ),
   gridSlot1: withDimensions(
-    familyPanel,
-    "Houston TX family photography panel image with natural connection and movement",
+    familyGridDadSalute,
+    "Father in a denim jacket smiling at his baby son, who covers one eye with his hand, outdoor family session near Katy TX",
   ),
   gridSlot2: withDimensions(
-    familyAboutPortrait,
-    "Multi-generational family portrait on an indoor staircase in Katy TX, parents with teenage son and young daughter in traditional attire",
+    familyGridMomLaugh,
+    "Laughing mother in a pale blue dress holding her baby son in a light gray suit under the trees, family session near Katy TX",
   ),
   gridSlot3: withDimensions(
+    familyStringLights,
+    "Girl in a cream sweater holding a strand of warm Christmas string lights at night, holiday portrait near Katy TX",
+  ),
+  gridSlot4: withDimensions(
     familyAboutMain,
     "Outdoor golden hour family portrait in Katy TX, parents and teenage son sharing a candid moment in natural light",
   ),
-  gridSlot4: withDimensions(
-    familyEventsPanel,
-    "Houston TX event photography panel image referenced from the family page",
-  ),
   gridSlot5: withDimensions(
-    familyEventsHero,
-    "Katy TX event photography crossover image featured on the family page",
+    familyGridFlowersPortrait,
+    "Girl in a cream cable-knit sweater and hair bow laughing by pink flowers at golden hour near Katy TX",
   ),
   gridSlot6: withDimensions(
-    familyGrid6,
-    "Multi-generational family gathered for a housewarming ritual blessing in a Katy TX neighborhood, three generations in traditional dress",
-  ),
-  gridSlot7: withDimensions(
-    familyHeroNew,
-    "South Asian family of four in traditional attire at a celebration in Katy TX — NiO Pictures family photography",
+    familyGoldenHour,
+    "Mother and her daughter touching foreheads and laughing in golden-hour backlight near Katy TX",
   ),
 };
 

@@ -90,15 +90,9 @@ const familyFaqLd = JSON.stringify({
   title="Family Photographer Katy TX | Heirloom Portraits | NiO Pictures"
   description="Heirloom family photography in Katy TX. NiO Pictures captures portraits, milestones, and authentic family moments. Serving Houston, Sugar Land & Richmond."
   canonical="https://niopictures.com/family-photography-katy-tx"
-  ogImage="https://niopictures.com/assets/images/family-hero-new.webp"
+  ogImage={`https://niopictures.com${familyHeroImagePath}`}
 >
   <Fragment slot="head">
-    <link
-      rel="preload"
-      as="image"
-      href={familyHeroImagePath}
-      fetchpriority="high"
-    />
 
     <script
       type="application/ld+json"
@@ -396,8 +390,8 @@ const familyFaqLd = JSON.stringify({
           >
             <div style="aspect-ratio: 3/4; overflow: hidden; border-radius: 2px;">
               <Image
-                src={familyImages.gridSlot2.img}
-                alt={familyImages.gridSlot2.alt}
+                src={familyImages.aboutTall.img}
+                alt={familyImages.aboutTall.alt}
                 loading="lazy"
                 widths={[300, 400, 800]}
                 sizes="(max-width: 768px) 100vw, 33vw"
@@ -409,8 +403,8 @@ const familyFaqLd = JSON.stringify({
             <div style="display:flex; flex-direction:column; gap:0.75rem;">
               <div style="flex:1; overflow:hidden; border-radius:2px;">
                 <Image
-                  src={familyImages.gridSlot4.img}
-                  alt={familyImages.gridSlot4.alt}
+                  src={familyImages.aboutSmall1.img}
+                  alt={familyImages.aboutSmall1.alt}
                   loading="lazy"
                   widths={[300, 400, 800]}
                   sizes="(max-width: 768px) 100vw, 25vw"
@@ -421,8 +415,8 @@ const familyFaqLd = JSON.stringify({
               </div>
               <div style="flex:1; overflow:hidden; border-radius:2px;">
                 <Image
-                  src={familyImages.gridSlot7.img}
-                  alt={familyImages.gridSlot7.alt}
+                  src={familyImages.aboutSmall2.img}
+                  alt={familyImages.aboutSmall2.alt}
                   loading="lazy"
                   widths={[300, 400, 800]}
                   sizes="(max-width: 768px) 100vw, 25vw"
@@ -570,7 +564,7 @@ const familyFaqLd = JSON.stringify({
         <div class="section-header center reveal">
           <p class="eyebrow">How It Works</p>
           <div class="gold-line center gold-line-animate"></div>
-          <h2 class="display-md">Simple. Seamless. Stunning.</h2>
+          <h2 class="display-md">Four steps, one photographer, photos in 7 days.</h2>
         </div>
 
         <div class="process-steps reveal reveal-delay-1">
