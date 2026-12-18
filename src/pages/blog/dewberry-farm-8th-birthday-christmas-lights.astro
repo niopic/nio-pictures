@@ -1,0 +1,215 @@
+---
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
+import { Image } from "astro:assets";
+import heroImg from "../../assets/images/blog-dewberry-bday-mom-daughter-golden.webp";
+import portraitPond from "../../assets/images/blog-dewberry-bday-portrait-pond.webp";
+import grandparents from "../../assets/images/blog-dewberry-bday-grandparents.webp";
+import cupcakes from "../../assets/images/blog-dewberry-bday-cupcakes.webp";
+import lightsTunnel from "../../assets/images/blog-dewberry-bday-lights-tunnel.webp";
+import stringLights from "../../assets/images/blog-dewberry-bday-string-lights.webp";
+import momDaughterLights from "../../assets/images/blog-dewberry-bday-mom-daughter-lights.webp";
+
+const siteUrl = "https://niopictures.com";
+const title = "An 8th Birthday at Dewberry Farm: Golden Hour to Christmas Lights | NiO Pictures";
+const description =
+  "Birthday photography at Dewberry Farm near Katy, TX: golden-hour candids, family portraits by the pond, cake, hot cocoa and a mom-and-daughter portrait under the Christmas lights.";
+const canonical = "https://niopictures.com/blog/dewberry-farm-8th-birthday-christmas-lights";
+const image = `${siteUrl}${heroImg.src}`;
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  image={image}
+  headline="An 8th Birthday at Dewberry Farm: Golden Hour to Christmas Lights"
+  datePublished="2026-12-18"
+  keywords={[
+    "birthday photographer Katy TX",
+    "Dewberry Farm photos",
+    "Christmas lights family photos Katy",
+    "golden hour family portraits Katy TX",
+  ]}
+  breadcrumb="An 8th Birthday at Dewberry Farm"
+  tag="Family · Birthday · Katy TX"
+  subtitle="Golden-hour candids, three generations by the pond, and the day's last portrait under the Christmas lights"
+  readTime="3 min read"
+>
+  <Fragment slot="heading">An 8th Birthday at Dewberry Farm:<br />Golden Hour to Christmas Lights</Fragment>
+
+  <div style="max-width:900px; margin:0 auto; padding:0 var(--gutter);">
+    <div class="post-img">
+      <Image
+        src={heroImg}
+        alt="Mother and her eight-year-old daughter touching foreheads and laughing in golden-hour backlight at Dewberry Farm near Katy, TX"
+        width={900}
+        height={600}
+        loading="eager"
+        fetchpriority="high"
+        style="width:100%;height:auto;display:block;background:var(--surface-2);"
+      />
+      <p class="post-img-caption">Golden hour, a few minutes before sunset</p>
+    </div>
+  </div>
+
+  <article class="post-body">
+    <p>
+      On Sunday, December 6, I spent the afternoon and evening at Dewberry Farm
+      in Brookshire, just west of Katy, for an eight-year-old&rsquo;s birthday.
+      The farm was dressed for Christmas, the weather was perfect, and the
+      golden-hour light was some of the best I&rsquo;ve had all season.
+    </p>
+
+    <h2>Golden Hour, and a Lot of Running</h2>
+    <p>
+      The birthday girl was a bundle of energy. She and her friends ran from one
+      corner of the farm to the other, and my job was simply to keep up. I
+      didn&rsquo;t stop them to pose. I stayed close, kept moving, and caught
+      the piggyback races, the laughing and the mid-run moments as they
+      happened. That&rsquo;s where the real birthday is.
+    </p>
+
+    <div class="post-img">
+      <Image
+        src={portraitPond}
+        alt="Eight-year-old girl in a cream cable-knit sweater and hair bow laughing by pink flowers at golden hour, Dewberry Farm near Katy, TX"
+        width={900}
+        height={600}
+        loading="lazy"
+        style="width:100%;height:auto;display:block;background:var(--surface-2);"
+      />
+      <p class="post-img-caption">A breather between races</p>
+    </div>
+
+    <h2>Portraits by the Pond</h2>
+    <p>
+      When the light turned warm and low, we walked to the pond for family
+      portraits: flowers in front, water and the farm&rsquo;s windmill behind.
+      Grandparents joined in, and those three-generation frames are the ones
+      that end up on a wall.
+    </p>
+
+    <div class="post-img">
+      <Image
+        src={grandparents}
+        alt="Grandmother, granddaughter and grandfather smiling together outdoors in warm evening light at Dewberry Farm near Katy, TX"
+        width={900}
+        height={600}
+        loading="lazy"
+        style="width:100%;height:auto;display:block;background:var(--surface-2);"
+      />
+      <p class="post-img-caption">Three generations, one birthday</p>
+    </div>
+
+    <h2>Cake, Cocoa and the Lights</h2>
+    <p>
+      After sunset came the cake cutting, then hot cocoa with her friends, and
+      then the best part of a December birthday at Dewberry Farm: the Christmas
+      lights. Night portraits under string lights take a little patience, but
+      the warm glow on her face was worth it.
+    </p>
+
+    <div class="post-img-pair">
+      <div class="post-img">
+        <Image
+          src={cupcakes}
+          alt="Christmas birthday cupcakes with red and blue frosting, a glitter reindeer topper and a Christmas tree topper"
+          width={600}
+          height={900}
+          loading="lazy"
+          style="width:100%;height:auto;display:block;background:var(--surface-2);"
+        />
+      </div>
+      <div class="post-img">
+        <Image
+          src={stringLights}
+          alt="Eight-year-old girl holding a strand of warm Christmas string lights at night, Dewberry Farm near Katy, TX"
+          width={600}
+          height={900}
+          loading="lazy"
+          style="width:100%;height:auto;display:block;background:var(--surface-2);"
+        />
+      </div>
+    </div>
+
+    <div class="post-img">
+      <Image
+        src={lightsTunnel}
+        alt="Blue Christmas light tunnel, a lit tree and a giant striped elf hat display at night at Dewberry Farm, Brookshire, TX"
+        width={900}
+        height={600}
+        loading="lazy"
+        style="width:100%;height:auto;display:block;background:var(--surface-2);"
+      />
+      <p class="post-img-caption">Dewberry Farm after dark</p>
+    </div>
+
+    <h2>The Last Frame</h2>
+    <p>
+      We ended the day the way it started: mom and daughter together, this time
+      by the lights. A long, busy, happy day, and one quiet portrait to close it.
+    </p>
+
+    <div class="post-img">
+      <Image
+        src={momDaughterLights}
+        alt="Mother and daughter portrait at night in front of colorful Christmas lights at Dewberry Farm near Katy, TX"
+        width={900}
+        height={600}
+        loading="lazy"
+        style="width:100%;height:auto;display:block;background:var(--surface-2);"
+      />
+      <p class="post-img-caption">Mom and the birthday girl, by the lights</p>
+    </div>
+
+    <div class="post-pullquote">
+      <p>
+        Start at golden hour and stay into the dark: one session, two kinds of
+        light, and the whole story of the day.
+      </p>
+    </div>
+
+    <h2>Planning a Birthday or Holiday Shoot?</h2>
+    <p>If you&rsquo;re planning one in Katy or nearby, a few things that help:</p>
+    <ul>
+      <li>Start about an hour before sunset, so you get golden hour and the lights in one session.</li>
+      <li>Let the kids play first. The best candids come before anyone is asked to pose.</li>
+      <li>Plan one family portrait while the light is warm, before the cake.</li>
+      <li>Bring a layer for the evening. December nights cool off quickly.</li>
+    </ul>
+    <p>Your photos arrive in a private online gallery within 7 days.</p>
+
+    <div class="post-divider"></div>
+
+    <div class="post-cta">
+      <h3>Planning a Birthday or Holiday Shoot?</h3>
+      <p>
+        Tell me about the day, the place and the people. I&rsquo;ll tell you how
+        I&rsquo;d cover it.
+      </p>
+      <a href="/contact" class="btn btn-primary btn-arrow">Check My Date</a>
+      <a href="/family-photography-katy-tx" class="btn btn-outline" style="margin-left:0.5rem;">
+        Family Photography
+      </a>
+    </div>
+
+    <div class="related-posts">
+      <p class="eyebrow">Read Next</p>
+      <div class="related-grid">
+        <a href="/blog/blue-hour-holiday-portraits" class="related-card">
+          <p class="related-tag">Family · Holiday</p>
+          <p class="related-title">Blue Hour Front-Yard Holiday Portraits</p>
+        </a>
+        <a href="/blog/how-to-prepare-family-portrait-session" class="related-card">
+          <p class="related-tag">Tips &amp; Guides</p>
+          <p class="related-title">How to Prepare for Your Katy Family Portrait Session</p>
+        </a>
+      </div>
+    </div>
+
+    <p style="font-style:italic; margin-top:2rem;">
+      Palanivel Poornam — NiO Pictures (நிழல் ஓவியம்) · Art of Shadows · Katy,
+      TX · Est. 2017
+    </p>
+  </article>
+</BlogPostLayout>
