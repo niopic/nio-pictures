@@ -1,31 +1,31 @@
 import type { ImageMetadata } from "astro";
 import portfolioBirthdayParentsCake from "../assets/images/portfolio/portfolio-birthday-parents-cake.webp";
 
-import portfolioFamily1 from "../assets/images/portfolio-family-1.webp";
+import portfolioFamily1 from "../assets/images/family-about-main.webp";
 
-import portfolioHousewarmingRitual from "../assets/images/portfolio/portfolio-housewarming-ritual.webp";
-import portfolioHousewarmingFamily from "../assets/images/portfolio/portfolio-housewarming-family.webp";
-import portfolioFireceremony from "../assets/images/portfolio/portfolio-fireceremony.webp";
+import portfolioHousewarmingRitual from "../assets/images/housewarming-hero.webp";
+import portfolioHousewarmingFamily from "../assets/images/richmond-hero.webp";
+import portfolioFireceremony from "../assets/images/housewarming-grid2.webp";
 import portfolioHousewarmingCouple from "../assets/images/portfolio/portfolio-housewarming-couple.webp";
 import portfolioHousewarmingGarland from "../assets/images/portfolio/portfolio-housewarming-garland.webp";
 import portfolioHousewarmingExterior from "../assets/images/portfolio/portfolio-housewarming-exterior.webp";
 import portfolioHousewarmingCandid from "../assets/images/portfolio/portfolio-housewarming-candid.webp";
-import portfolioHalfsareeApplication from "../assets/images/portfolio/portfolio-halfsaree-application.webp";
+import portfolioHalfsareeApplication from "../assets/images/katy-hero.webp";
 import portfolioHalfsareeTilak from "../assets/images/portfolio/portfolio-halfsaree-tilak.webp";
-import portfolioHalfsareeSisters from "../assets/images/portfolio/portfolio-halfsaree-sisters.webp";
-import portfolioHalfsareeFamily from "../assets/images/portfolio/portfolio-halfsaree-family.webp";
-import portfolioHalfsareeSolo from "../assets/images/portfolio/portfolio-halfsaree-solo.webp";
+import portfolioHalfsareeSisters from "../assets/images/cypress-hero.webp";
+import portfolioHalfsareeFamily from "../assets/images/sugar-land-hero.webp";
+import portfolioHalfsareeSolo from "../assets/images/home-events-hero.webp";
 import portfolioHalfsareeGrandparents from "../assets/images/portfolio/portfolio-halfsaree-grandparents.webp";
 import portfolioHalfsareeGift from "../assets/images/portfolio/portfolio-halfsaree-gift.webp";
 import portfolioHalfsareeHennaDetail from "../assets/images/portfolio/portfolio-halfsaree-henna-detail.webp";
 import portfolioHalfsareeHennaFrame from "../assets/images/portfolio/portfolio-halfsaree-henna-frame.webp";
 import portfolioHalfsareeSelfieCandid from "../assets/images/portfolio/portfolio-halfsaree-selfie-candid.webp";
 import portfolioHalfsareeSpotlight from "../assets/images/portfolio/portfolio-halfsaree-spotlight.webp";
-import portfolioFamilyGoldenhour from "../assets/images/portfolio/portfolio-family-goldenhour.webp";
-import portfolioFamilyStairs from "../assets/images/portfolio/portfolio-family-stairs.webp";
-import portfolioCoupleEntryway from "../assets/images/portfolio/portfolio-couple-entryway.webp";
-import portfolioEditorialBokeh2 from "../assets/images/portfolio/portfolio-editorial-bokeh.webp";
-import portfolioCoupleStringlights from "../assets/images/portfolio/portfolio-couple-stringlights.webp";
+import portfolioFamilyGoldenhour from "../assets/images/fulshear-hero.webp";
+import portfolioFamilyStairs from "../assets/images/family-about-portrait.webp";
+import portfolioCoupleEntryway from "../assets/images/videography-hero.webp";
+import portfolioEditorialBokeh2 from "../assets/images/events-about-main-2.webp";
+import portfolioCoupleStringlights from "../assets/images/events-hero.webp";
 import portfolioDiwaliSherwani from "../assets/images/portfolio/portfolio-diwali-sherwani.webp";
 import portfolioDiwaliRedscarf from "../assets/images/portfolio/portfolio-diwali-redscarf.webp";
 import portfolioDiwaliRedsaree from "../assets/images/portfolio/portfolio-diwali-redsaree.webp";
@@ -33,7 +33,7 @@ import portfolioDiwaliBluefloral from "../assets/images/portfolio/portfolio-diwa
 import portfolioDiwaliDancepose from "../assets/images/portfolio/portfolio-diwali-dancepose.webp";
 import portfolioDiwaliMaroonblouse from "../assets/images/portfolio/portfolio-diwali-maroonblouse.webp";
 import portfolioDiwaliSeafoam from "../assets/images/portfolio/portfolio-diwali-seafoam.webp";
-import portfolioDiwaliCouple from "../assets/images/portfolio/portfolio-diwali-couple.webp";
+import portfolioDiwaliCouple from "../assets/images/houston-hero.webp";
 import portfolioVeliorRunwayCape from "../assets/images/portfolio/portfolio-velior-runway-cape.webp";
 import portfolioVeliorLobbyPortrait from "../assets/images/portfolio/portfolio-velior-lobby-portrait.webp";
 import portfolioVeliorCarDisplay from "../assets/images/portfolio/portfolio-velior-car-display.webp";
@@ -52,7 +52,7 @@ import homeGridGarba from "../assets/images/home-grid-garba.webp";
 import homeGridVeliorRed from "../assets/images/home-grid-velior-red.webp";
 
 import housewarmingHero from "../assets/images/housewarming-hero.webp";
-import housewarmingGrid1 from "../assets/images/housewarming-grid1.webp";
+import housewarmingGrid1 from "../assets/images/richmond-hero.webp";
 import housewarmingGrid2 from "../assets/images/housewarming-grid2.webp";
 import housewarmingGrid3 from "../assets/images/housewarming-grid3.webp";
 
@@ -71,7 +71,7 @@ import eventsGridCakeCutting from "../assets/images/story-first-birthday-1.webp"
 import eventsGridCupcakes from "../assets/images/blog-dewberry-bday-cupcakes.webp";
 import eventsAboutMain2 from "../assets/images/events-about-main-2.webp";
 import eventsFamilyHero from "../assets/images/events-family-hero.webp";
-import eventsFamilyPanel from "../assets/images/events-family-panel.webp";
+import eventsFamilyPanel from "../assets/images/videography-hero.webp";
 
 import familyHeroFall from "../assets/images/family-hero-fall.webp";
 import familyCollageCrawl from "../assets/images/family-collage-crawl.webp";
@@ -783,25 +783,6 @@ export const housewarmingImages = {
   gridSlot3: withDimensions(
     housewarmingGrid3,
     "Silver Kamadhenu idol detail styled for a Katy TX housewarming celebration",
-  ),
-};
-
-export const diwaliMiniImages = {
-  pageHero: withDimensions(
-    portfolioDiwaliCouple,
-    "Diwali Mini Session studio portrait, coordinated couple, Katy TX festival photography",
-  ),
-  gridSlot1: withDimensions(
-    portfolioDiwaliSherwani,
-    "Diwali Mini Session studio portrait, man in white sherwani, Katy TX",
-  ),
-  gridSlot2: withDimensions(
-    portfolioDiwaliDancepose,
-    "Diwali Mini Session studio portrait, celebratory pose, Katy TX",
-  ),
-  gridSlot3: withDimensions(
-    portfolioDiwaliRedscarf,
-    "Diwali Mini Session studio portrait, man in blue kurta with red dupatta, Katy TX",
   ),
 };
 
