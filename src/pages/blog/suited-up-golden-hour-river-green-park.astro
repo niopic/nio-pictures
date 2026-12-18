@@ -1,6 +1,5 @@
 ﻿---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Nav from "../../components/Nav.astro";
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
 import { Image } from "astro:assets";
 import photo1 from "../../assets/images/blog-suited-up-golden-hour-1.webp";
 import photo2 from "../../assets/images/blog-suited-up-golden-hour-2.webp";
@@ -15,23 +14,18 @@ const description =
 const canonical =
   "https://niopictures.com/blog/suited-up-golden-hour-river-green-park";
 const ogImage = `${siteUrl}${photo1.src}`;
-const blogPostingLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline:
-    "Suited Up at Golden Hour: Grad Boys Portraits at River Green Park, Katy TX",
-  description,
-  image: ogImage,
-  datePublished: "2026-05-02",
-  dateModified: "2026-05-02",
-  author: {
-    "@type": "Person",
-    name: "Palanivel Poornam",
-    url: "https://niopictures.com/about",
-  },
-  publisher: { "@id": "https://niopictures.com/#business" },
-  url: canonical,
-  keywords: [
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  image={ogImage}
+  ogImage={ogImage}
+  headline={"Suited Up at Golden Hour: Grad Boys Portraits at River Green Park, Katy TX"}
+  datePublished={"2026-05-02"}
+  dateModified={"2026-05-02"}
+  keywords={[
     "Katy TX photographer",
     "River Green Park portraits",
     "Cinco Ranch family photographer",
@@ -39,68 +33,13 @@ const blogPostingLd = JSON.stringify({
     "golden hour photography Katy",
     "junior high dance photos",
     "community photographer Katy",
-  ],
-  mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-});
-
-const breadcrumbLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://niopictures.com/" },
-    { "@type": "ListItem", position: 2, name: "Blog", item: "https://niopictures.com/blog" },
-    { "@type": "ListItem", position: 3, name: "Suited Up at Golden Hour", item: canonical },
-  ],
-});
----
-
-<BaseLayout
-  title={title}
-  description={description}
-  canonical={canonical}
-  ogImage={ogImage}
-  extraStyles={["/assets/css/blog.css"]}
+  ]}
+  breadcrumb={"Suited Up at Golden Hour"}
+  tag={"Community · Family · Grad Portraits"}
+  subtitle={"Eight boys in suits, a neighborhood portrait session, and the golden glow of River Green Park."}
+  readTime={"4 min read"}
 >
-  <Fragment slot="head">
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="article" />
-    <meta property="og:image" content={ogImage} />
-
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={blogPostingLd}
-    ></script>
-    <script type="application/ld+json" is:inline set:html={breadcrumbLd}></script>
-  </Fragment>
-
-  <Nav currentPath="/blog" />
-
-  <main id="main-content">
-    <div class="post-hero">
-      <nav class="post-breadcrumb" aria-label="Breadcrumb">
-        <a href="/blog">Blog</a>
-        <span class="post-breadcrumb-sep">›</span>
-        <span>Suited Up at Golden Hour</span>
-      </nav>
-      <span class="post-tag">Community · Family · Grad Portraits</span>
-      <h1 class="post-title">
-        Suited Up at Golden Hour: Grad Boys Portraits at River Green Park, Katy
-        TX
-      </h1>
-      <p style="font-family:var(--font-display);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--muted);margin-top:0.5rem;margin-bottom:1.5rem;">
-        Eight boys in suits, a neighborhood portrait session, and the golden
-        glow of River Green Park.
-      </p>
-      <div class="post-meta">
-        <span>Palanivel</span>
-        <span class="blog-meta-dot"></span>
-        <span>May 2, 2026</span>
-        <span class="blog-meta-dot"></span>
-        <span>4 min read</span>
-      </div>
-    </div>
+  <Fragment slot="heading">Suited Up at Golden Hour: Grad Boys Portraits at River Green Park, Katy TX</Fragment>
 
     <div style="max-width:900px; margin:0 auto; padding:0 var(--gutter);">
       <div class="post-img">
@@ -332,5 +271,4 @@ const breadcrumbLd = JSON.stringify({
         TX · Est. 2017
       </p>
     </article>
-  </main>
-</BaseLayout>
+</BlogPostLayout>

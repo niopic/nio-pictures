@@ -1,6 +1,5 @@
 ﻿---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Nav from "../../components/Nav.astro";
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
 import { Image } from "astro:assets";
 import heroImage from "../../assets/images/blog-bluehour.webp";
 const siteUrl = "https://niopictures.com";
@@ -11,111 +10,29 @@ const description =
   "Blue hour front-yard holiday portrait sessions in Katy TX. Your lights, your home, 15–20 minutes, 5 beautifully edited images. Simple, warm, unforgettable.";
 const canonical = "https://niopictures.com/blog/blue-hour-holiday-portraits";
 const ogImage = heroImageUrl;
-const blogPostingLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline:
-    "Blue Hour Front-Yard Holiday Portraits — A Simple, Beautiful Way to Save the Season",
-  description:
-    "Blue hour front-yard holiday portrait mini-sessions in Katy TX. Your holiday lights, 15 minutes, 5 beautiful images. No driving, no studio, no stress.",
-  image: heroImageUrl,
-  datePublished: "2025-12-09",
-  dateModified: "2025-12-09",
-  author: {
-    "@type": "Person",
-    name: "Palanivel",
-    url: "https://niopictures.com/about",
-  },
-  publisher: { "@id": "https://niopictures.com/#business" },
-  url: canonical,
-  keywords: [
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  image={heroImageUrl}
+  ogImage={ogImage}
+  headline={"Blue Hour Front-Yard Holiday Portraits — A Simple, Beautiful Way to Save the Season"}
+  datePublished={"2025-12-09"}
+  dateModified={"2025-12-09"}
+  keywords={[
     "holiday portraits Katy TX",
     "blue hour photography",
     "holiday mini session Katy Texas",
     "family Christmas photos Katy TX",
-  ],
-  mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-});
-
-const breadcrumbLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://niopictures.com/",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Blog",
-      item: "https://niopictures.com/blog",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Blue Hour Holiday Portraits",
-      item: canonical,
-    },
-  ],
-});
----
-
-<BaseLayout
-  title={title}
-  description={description}
-  canonical={canonical}
-  ogImage={ogImage}
-  extraStyles={["/assets/css/blog.css"]}
+  ]}
+  breadcrumb={"Blue Hour Holiday Portraits"}
+  tag={"Family · Holiday · Mini Sessions"}
+  subtitle={"A Simple, Beautiful Way to Save the Season"}
+  readTime={"3 min read"}
 >
-  <Fragment slot="head">
-    <link rel="preload" as="image" href={heroImagePath} fetchpriority="high" />
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={blogPostingLd}
-    ></script>
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={breadcrumbLd}
-    ></script>
-  </Fragment>
-  <Nav currentPath="/blog" />
-
-  <main id="main-content">
-    <!-- ── Post Header ─────────────────────────────────────────── -->
-    <div class="post-hero">
-      <nav class="post-breadcrumb" aria-label="Breadcrumb">
-        <a href="/blog">Blog</a>
-        <span class="post-breadcrumb-sep">›</span>
-        <span>Blue Hour Holiday Portraits</span>
-      </nav>
-      <span class="post-tag">Family · Holiday · Mini Sessions</span>
-      <h1 class="post-title">
-        Blue Hour Front-Yard
-        <br />
-        Holiday Portraits
-      </h1>
-      <p style="font-family:var(--font-display);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--muted);margin-top:0.5rem;margin-bottom:1.5rem;">
-        A Simple, Beautiful Way to Save the Season
-      </p>
-      <div class="post-meta">
-        <span>Palanivel</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>December 9, 2025</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>3 min read</span>
-      </div>
-    </div>
+  <Fragment slot="heading">Blue Hour Front-Yard<br />Holiday Portraits</Fragment>
 
     <!-- ── Hero Image ──────────────────────────────────────────── -->
     <div style="max-width:900px; margin:0 auto; padding:0 var(--gutter);">
@@ -269,5 +186,4 @@ const breadcrumbLd = JSON.stringify({
         </a>
       </div>
     </div>
-  </main>
-</BaseLayout>
+</BlogPostLayout>

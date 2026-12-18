@@ -1,6 +1,5 @@
 ﻿---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Nav from "../../components/Nav.astro";
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
 import { Image } from "astro:assets";
 import heroImage from "../../assets/images/blog-prepare.webp";
 const siteUrl = "https://niopictures.com";
@@ -13,112 +12,29 @@ const description =
 const canonical =
   "https://niopictures.com/blog/how-to-prepare-family-portrait-session";
 const ogImage = heroImageUrl;
-const blogPostingLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: "How to Prepare for Your Katy Family Portrait Session",
-  description:
-    "Everything you need to know before your family photo session in Katy TX — color coordination, outfit tips, grooming advice for kids and adults, and how to feel relaxed on the day.",
-  image: heroImageUrl,
-  datePublished: "2026-02-06",
-  dateModified: "2026-02-06",
-  author: {
-    "@type": "Person",
-    name: "Palanivel",
-    url: "https://niopictures.com/about",
-  },
-  publisher: { "@id": "https://niopictures.com/#business" },
-  url: canonical,
-  keywords: [
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  image={heroImageUrl}
+  ogImage={ogImage}
+  headline={"How to Prepare for Your Katy Family Portrait Session"}
+  datePublished={"2026-02-06"}
+  dateModified={"2026-02-06"}
+  keywords={[
     "family photography Katy TX",
     "what to wear family photos",
     "family portrait preparation",
     "family photographer Katy Texas",
-  ],
-  mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-});
-
-const breadcrumbLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://niopictures.com/",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Blog",
-      item: "https://niopictures.com/blog",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "How to Prepare for Your Family Portrait Session",
-      item: canonical,
-    },
-  ],
-});
----
-
-<BaseLayout
-  title={title}
-  description={description}
-  canonical={canonical}
-  ogImage={ogImage}
-  extraStyles={["/assets/css/blog.css"]}
+  ]}
+  breadcrumb={"How to Prepare"}
+  tag={"Tips & Guides · Family Photography"}
+  readTime={"4 min read"}
+  metaExtra={"Katy, TX"}
 >
-  <Fragment slot="head">
-    <link rel="preload" as="image" href={heroImagePath} fetchpriority="high" />
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={blogPostingLd}
-    ></script>
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={breadcrumbLd}
-    ></script>
-  </Fragment>
-  <Nav currentPath="/blog" />
-
-  <main id="main-content">
-    <!-- ── Post Header ─────────────────────────────────────────── -->
-    <div class="post-hero">
-      <nav class="post-breadcrumb" aria-label="Breadcrumb">
-        <a href="/blog">Blog</a>
-        <span class="post-breadcrumb-sep">›</span>
-        <span>How to Prepare</span>
-      </nav>
-      <span class="post-tag">Tips &amp; Guides · Family Photography</span>
-      <h1 class="post-title">
-        How to Prepare for Your
-        <br />
-        Katy Family Portrait Session
-      </h1>
-      <div class="post-meta">
-        <span>Palanivel</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>February 6, 2026</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>4 min read</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>Katy, TX</span>
-      </div>
-    </div>
+  <Fragment slot="heading">How to Prepare for Your<br />Katy Family Portrait Session</Fragment>
 
     <!-- ── Hero Image ──────────────────────────────────────────── -->
     <div style="max-width:900px; margin:0 auto; padding:0 var(--gutter);">
@@ -319,5 +235,4 @@ const breadcrumbLd = JSON.stringify({
         </a>
       </div>
     </div>
-  </main>
-</BaseLayout>
+</BlogPostLayout>

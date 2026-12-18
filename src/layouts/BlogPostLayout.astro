@@ -1,0 +1,143 @@
+---
+/**
+ * BlogPostLayout.astro — shared shell for every blog post.
+ * Handles: <head> tags (title, description, canonical, Open Graph as "article"),
+ * BlogPosting + BreadcrumbList schema, nav, the post header (breadcrumb, tag,
+ * title, subtitle, author/date/read time). The post body goes in the default slot.
+ *
+ * Usage (new post):
+ *   <BlogPostLayout title="… | NiO Pictures" description="…" canonical="https://niopictures.com/blog/slug"
+ *     image={`https://niopictures.com${heroImg.src}`} headline="…" datePublished="2026-12-20"
+ *     breadcrumb="Short name" tag="Family · Birthday · Katy TX" subtitle="…" readTime="4 min read"
+ *     keywords={["…"]}>
+ *     <Fragment slot="heading">Line one<br />Line two</Fragment>
+ *     …post body…
+ *   </BlogPostLayout>
+ */
+import BaseLayout from "./BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  /** Absolute URL of the post's main image (used in the BlogPosting schema). */
+  image: string;
+  /** Link-preview image; defaults to `image`. */
+  ogImage?: string;
+  headline: string;
+  datePublished: string; // YYYY-MM-DD
+  dateModified?: string; // YYYY-MM-DD, defaults to datePublished
+  keywords?: string[];
+  /** Short name shown in the breadcrumb and the BreadcrumbList schema. */
+  breadcrumb: string;
+  tag: string;
+  subtitle?: string;
+  readTime: string; // e.g. "4 min read"
+  /** Optional extra item at the end of the author/date line, e.g. "Katy, TX". */
+  metaExtra?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  image,
+  ogImage = image,
+  headline,
+  datePublished,
+  dateModified = datePublished,
+  keywords = [],
+  breadcrumb,
+  tag,
+  subtitle,
+  readTime,
+  metaExtra,
+} = Astro.props;
+
+const dateText = new Date(`${datePublished}T12:00:00Z`).toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const blogPostingLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline,
+  description,
+  image,
+  datePublished,
+  dateModified,
+  author: {
+    "@type": "Person",
+    name: "Palanivel Poornam",
+    url: "https://niopictures.com/about",
+  },
+  publisher: { "@id": "https://niopictures.com/#business" },
+  url: canonical,
+  ...(keywords.length ? { keywords } : {}),
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+});
+
+const breadcrumbLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://niopictures.com/" },
+    { "@type": "ListItem", position: 2, name: "Blog", item: "https://niopictures.com/blog" },
+    { "@type": "ListItem", position: 3, name: breadcrumb, item: canonical },
+  ],
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogImage={ogImage}
+  ogType="article"
+  extraStyles={["/assets/css/blog.css"]}
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={datePublished} />
+    <meta property="article:modified_time" content={dateModified} />
+    <script type="application/ld+json" is:inline set:html={blogPostingLd}></script>
+    <script type="application/ld+json" is:inline set:html={breadcrumbLd}></script>
+  </Fragment>
+
+  <Nav currentPath="/blog" />
+
+  <main id="main-content">
+    <div class="post-hero">
+      <nav class="post-breadcrumb" aria-label="Breadcrumb">
+        <a href="/blog">Blog</a>
+        <span class="post-breadcrumb-sep">›</span>
+        <span>{breadcrumb}</span>
+      </nav>
+      <span class="post-tag">{tag}</span>
+      <h1 class="post-title"><slot name="heading">{headline}</slot></h1>
+      {subtitle && (
+        <p style="font-family:var(--font-display);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--muted);margin-top:0.5rem;margin-bottom:1.5rem;">
+          {subtitle}
+        </p>
+      )}
+      <div class="post-meta">
+        <span>Palanivel</span>
+        <span class="blog-meta-dot"></span>
+        <span>{dateText}</span>
+        <span class="blog-meta-dot"></span>
+        <span>{readTime}</span>
+        {metaExtra && (
+          <>
+            <span class="blog-meta-dot"></span>
+            <span>{metaExtra}</span>
+          </>
+        )}
+      </div>
+    </div>
+
+    <slot />
+  </main>
+</BaseLayout>

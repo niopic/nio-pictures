@@ -1,6 +1,5 @@
 ﻿---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Nav from "../../components/Nav.astro";
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
 import { Image } from "astro:assets";
 import springFlingHero from "../../assets/images/blog-spring-fling-2026-1.webp";
 import springFlingMid from "../../assets/images/blog-spring-fling-2026-2.webp";
@@ -16,23 +15,18 @@ const description =
 const canonical =
   "https://niopictures.com/blog/spring-fling-st-peters-ecdc-katy-tx";
 const ogImage = heroImageUrl;
-const blogPostingLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: "Capturing Community: Spring Fling at St. Peter's ECDC, Katy TX",
-  description:
-    "NiO Pictures photographed the Spring Fling community event at St. Peter's ECDC on Kingsland Blvd in Katy, TX — families, kids, and joyful moments captured on location.",
-  image: heroImageUrl,
-  datePublished: "2026-04-21",
-  dateModified: "2026-04-21",
-  author: {
-    "@type": "Person",
-    name: "Palanivel",
-    url: "https://niopictures.com/about",
-  },
-  publisher: { "@id": "https://niopictures.com/#business" },
-  url: canonical,
-  keywords: [
+---
+
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  image={heroImageUrl}
+  ogImage={ogImage}
+  headline={"Capturing Community: Spring Fling at St. Peter's ECDC, Katy TX"}
+  datePublished={"2026-04-21"}
+  dateModified={"2026-04-21"}
+  keywords={[
     "Katy TX photographer",
     "event photography Katy",
     "Fort Bend event photographer",
@@ -41,89 +35,13 @@ const blogPostingLd = JSON.stringify({
     "community photographer Katy TX",
     "family photographer Katy TX",
     "Kingsland Blvd Katy",
-  ],
-  mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-});
-
-const breadcrumbLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    {
-      "@type": "ListItem",
-      position: 1,
-      name: "Home",
-      item: "https://niopictures.com/",
-    },
-    {
-      "@type": "ListItem",
-      position: 2,
-      name: "Blog",
-      item: "https://niopictures.com/blog",
-    },
-    {
-      "@type": "ListItem",
-      position: 3,
-      name: "Capturing Community: Spring Fling at St. Peter's ECDC, Katy TX",
-      item: canonical,
-    },
-  ],
-});
----
-
-<BaseLayout
-  title={title}
-  description={description}
-  canonical={canonical}
-  ogImage={ogImage}
-  extraStyles={["/assets/css/blog.css"]}
+  ]}
+  breadcrumb={"Capturing Community: Spring Fling"}
+  tag={"Event Photography · Community · Katy TX"}
+  subtitle={"Families, face painting, and joyful moments in Kingsland Blvd, Katy TX"}
+  readTime={"4 min read"}
 >
-  <Fragment slot="head">
-    <link rel="preload" as="image" href={heroImagePath} fetchpriority="high" />
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={blogPostingLd}
-    ></script>
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={breadcrumbLd}
-    ></script>
-  </Fragment>
-  <Nav currentPath="/blog" />
-
-  <main id="main-content">
-    <!-- ── Post Header ─────────────────────────────────────────── -->
-    <div class="post-hero">
-      <nav class="post-breadcrumb" aria-label="Breadcrumb">
-        <a href="/blog">Blog</a>
-        <span class="post-breadcrumb-sep">›</span>
-        <span>Capturing Community: Spring Fling</span>
-      </nav>
-      <span class="post-tag">Event Photography · Community · Katy TX</span>
-      <h1 class="post-title">
-        Capturing Community:
-        <br />
-        Spring Fling at St. Peter's ECDC
-      </h1>
-      <p style="font-family:var(--font-display);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--muted);margin-top:0.5rem;margin-bottom:1.5rem;">
-        Families, face painting, and joyful moments in Kingsland Blvd, Katy TX
-      </p>
-      <div class="post-meta">
-        <span>Palanivel</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>April 21, 2026</span>
-        <span
-          class="blog-meta-dot"
-          style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"
-        ></span>
-        <span>4 min read</span>
-      </div>
-    </div>
+  <Fragment slot="heading">Capturing Community:<br />Spring Fling at St. Peter's ECDC</Fragment>
 
     <!-- ── Hero Image ───────────────────────────────────────── -->
     <div style="max-width:900px; margin:0 auto; padding:0 var(--gutter);">
@@ -282,8 +200,7 @@ const breadcrumbLd = JSON.stringify({
         </a>
       </div>
     </div>
-  </main>
-</BaseLayout>
+</BlogPostLayout>
 
 <style is:global>
   body {

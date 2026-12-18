@@ -1,6 +1,5 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import Nav from "../../components/Nav.astro";
+import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
 import { Image } from "astro:assets";
 import veliorGroup from "../../assets/images/blog-velior-group.webp";
 import veliorCape from "../../assets/images/blog-velior-runway-cape.webp";
@@ -17,23 +16,18 @@ const description =
 const canonical =
   "https://niopictures.com/blog/velior-3-fashion-show-houston-recap";
 const ogImage = heroImageUrl;
+---
 
-const blogPostingLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline,
-  description,
-  image: heroImageUrl,
-  datePublished: "2026-10-28",
-  dateModified: "2026-10-28",
-  author: {
-    "@type": "Person",
-    name: "Palanivel",
-    url: "https://niopictures.com/about",
-  },
-  publisher: { "@id": "https://niopictures.com/#business" },
-  url: canonical,
-  keywords: [
+<BlogPostLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  image={heroImageUrl}
+  ogImage={ogImage}
+  headline={headline}
+  datePublished={"2026-10-28"}
+  dateModified={"2026-10-28"}
+  keywords={[
     "Houston event photographer",
     "event photography Houston",
     "Velior 3.0 Fashion Show",
@@ -42,58 +36,13 @@ const blogPostingLd = JSON.stringify({
     "Breast Cancer Awareness event Houston",
     "Afro Vibes TV",
     "Katy TX event photographer",
-  ],
-  mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-});
-
-const breadcrumbLd = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://niopictures.com/" },
-    { "@type": "ListItem", position: 2, name: "Blog", item: "https://niopictures.com/blog" },
-    { "@type": "ListItem", position: 3, name: headline, item: canonical },
-  ],
-});
----
-
-<BaseLayout
-  title={title}
-  description={description}
-  canonical={canonical}
-  ogImage={ogImage}
-  extraStyles={["/assets/css/blog.css"]}
+  ]}
+  breadcrumb={"Velior 3.0 Fashion Show Recap"}
+  tag={"Event Photography · Houston · Community"}
+  subtitle={"Red carpet, runway, backstage and a car display at the Hilton Houston Post Oak"}
+  readTime={"3 min read"}
 >
-  <Fragment slot="head">
-    <script type="application/ld+json" is:inline set:html={blogPostingLd}></script>
-    <script type="application/ld+json" is:inline set:html={breadcrumbLd}></script>
-  </Fragment>
-  <Nav currentPath="/blog" />
-
-  <main id="main-content">
-    <div class="post-hero">
-      <nav class="post-breadcrumb" aria-label="Breadcrumb">
-        <a href="/blog">Blog</a>
-        <span class="post-breadcrumb-sep">›</span>
-        <span>Velior 3.0 Fashion Show Recap</span>
-      </nav>
-      <span class="post-tag">Event Photography · Houston · Community</span>
-      <h1 class="post-title">
-        Velior 3.0 Fashion Show Recap:
-        <br />
-        Low-Light Event Photography in Houston
-      </h1>
-      <p style="font-family:var(--font-display);font-size:1.2rem;font-weight:300;font-style:italic;color:var(--muted);margin-top:0.5rem;margin-bottom:1.5rem;">
-        Red carpet, runway, backstage and a car display at the Hilton Houston Post Oak
-      </p>
-      <div class="post-meta">
-        <span>Palanivel</span>
-        <span class="blog-meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"></span>
-        <span>October 28, 2026</span>
-        <span class="blog-meta-dot" style="width:3px;height:3px;border-radius:50%;background:var(--muted-dark);"></span>
-        <span>3 min read</span>
-      </div>
-    </div>
+  <Fragment slot="heading">Velior 3.0 Fashion Show Recap:<br />Low-Light Event Photography in Houston</Fragment>
 
     <div style="max-width:900px; margin:0 auto; padding:0 var(--gutter);">
       <div class="post-img">
@@ -260,8 +209,7 @@ const breadcrumbLd = JSON.stringify({
         </a>
       </div>
     </div>
-  </main>
-</BaseLayout>
+</BlogPostLayout>
 
 <style is:global>
   body {
