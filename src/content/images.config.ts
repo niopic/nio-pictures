@@ -55,7 +55,8 @@ import homeAboutPortrait from "../assets/images/home-about-portrait.webp";
 import homeEventsPanel from "../assets/images/home-events-panel-portrait.webp";
 import homeFamilyPanel from "../assets/images/home-family-panel-tree.webp";
 import homeEventsHero from "../assets/images/home-events-hero.webp";
-import homeGridFamily from "../assets/images/home-grid-family.webp";
+import homeGridFirstSteps from "../assets/images/home-grid-first-steps.webp";
+import homeGridGoldenHour from "../assets/images/blog-dewberry-bday-mom-daughter-golden.webp";
 import homeGridFamilyKiss from "../assets/images/home-grid-family-kiss.webp";
 import homeGridGarba from "../assets/images/home-grid-garba.webp";
 import homeGridVeliorRed from "../assets/images/home-grid-velior-red.webp";
@@ -114,9 +115,9 @@ import storyHousewarming3 from "../assets/images/story-housewarming-3.webp";
 import storyPortrait1 from "../assets/images/story-portrait-1.webp";
 import storyPortrait2 from "../assets/images/story-portrait-2.webp";
 import storyPortrait3 from "../assets/images/story-portrait-3.webp";
-import storyBirthday1 from "../assets/images/story-birthday-1.webp";
-import storyBirthday2 from "../assets/images/story-birthday-2.webp";
-import storyBirthday3 from "../assets/images/story-birthday-3.webp";
+import storyFirstBirthday1 from "../assets/images/story-first-birthday-1.webp";
+import storyFirstBirthday2 from "../assets/images/story-first-birthday-2.webp";
+import storyFirstBirthday3 from "../assets/images/story-first-birthday-3.webp";
 
 type PortfolioImage = {
   key: string;
@@ -717,16 +718,16 @@ export const homeImages = {
     "Solo portrait photography of a young woman at a Katy TX half-saree ceremony with floral backdrop styling",
   ),
   gridSlot4: withDimensions(
-    homeGridFamily,
-    "Housewarming ritual photography in Katy TX capturing a candid traditional ceremony moment",
+    homeGridFirstSteps,
+    "Baby boy in a light gray suit taking his first steps on the grass while holding his mother's hands, outdoor family session near Katy TX",
   ),
   gridSlot5: withDimensions(
     homeGridVeliorRed,
     "Runway model in a sculpted red satin gown with a dramatic collar at the Velior 3.0 Fashion Show in Houston TX",
   ),
   gridSlot6: withDimensions(
-    portfolioMothersEmbrace,
-    "Mother and daughter embracing at home in Katy TX, both smiling with henna-decorated hands",
+    homeGridGoldenHour,
+    "Mother and her daughter touching foreheads and laughing in golden-hour backlight near Katy TX",
   ),
 };
 
@@ -1008,22 +1009,22 @@ export const momentStories: MomentStory[] = [
   },
   {
     category: "birthday",
-    title: "Forty and Celebrated",
+    title: "A First Birthday Picnic",
     images: [
       withDimensions(
-        storyBirthday1,
-        "Houston-area 40th birthday celebration photography capturing milestone moments in Katy TX",
+        storyFirstBirthday1,
+        "Parents cutting a space-themed first birthday cake with their baby son on a picnic blanket under a backlit tree",
       ),
       withDimensions(
-        storyBirthday2,
-        "Candid 40th birthday party photography with warm atmosphere photographed by NiO Pictures near Houston",
+        storyFirstBirthday2,
+        "Father feeding his one-year-old son his first taste of birthday cake at an outdoor first birthday picnic",
       ),
       withDimensions(
-        storyBirthday3,
-        "Guest connection and celebratory detail from a Katy TX area 40th birthday party by NiO Pictures",
+        storyFirstBirthday3,
+        "One-year-old boy in a light gray suit laughing in a ball pit of blue and white balls at his first birthday party",
       ),
     ],
     caption:
-      "The milestone speaks for itself — unscripted laughter and gathered faces from a 40th birthday celebration in the Houston-Katy area.",
+      "A space-themed first birthday: cake under the tree, a first taste from dad, and a ball pit full of giggles.",
   },
 ];
