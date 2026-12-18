@@ -1,15 +1,11 @@
 import type { ImageMetadata } from "astro";
+import portfolioBirthdayParentsCake from "../assets/images/portfolio/portfolio-birthday-parents-cake.webp";
 
-import portfolioEvents1 from "../assets/images/portfolio-events-1.webp";
-import portfolioEvents2 from "../assets/images/portfolio-events-2.webp";
 import portfolioFamily1 from "../assets/images/portfolio-family-1.webp";
-import portfolioFamily2 from "../assets/images/portfolio-family-2.webp";
-import portfolioEditorial1 from "../assets/images/portfolio-editorial-1.webp";
 
 import portfolioHousewarmingRitual from "../assets/images/portfolio/portfolio-housewarming-ritual.webp";
 import portfolioHousewarmingFamily from "../assets/images/portfolio/portfolio-housewarming-family.webp";
 import portfolioFireceremony from "../assets/images/portfolio/portfolio-fireceremony.webp";
-import portfolioIdolDetail from "../assets/images/portfolio/portfolio-idol-detail.webp";
 import portfolioHousewarmingCouple from "../assets/images/portfolio/portfolio-housewarming-couple.webp";
 import portfolioHousewarmingGarland from "../assets/images/portfolio/portfolio-housewarming-garland.webp";
 import portfolioHousewarmingExterior from "../assets/images/portfolio/portfolio-housewarming-exterior.webp";
@@ -27,14 +23,9 @@ import portfolioHalfsareeSelfieCandid from "../assets/images/portfolio/portfolio
 import portfolioHalfsareeSpotlight from "../assets/images/portfolio/portfolio-halfsaree-spotlight.webp";
 import portfolioFamilyGoldenhour from "../assets/images/portfolio/portfolio-family-goldenhour.webp";
 import portfolioFamilyStairs from "../assets/images/portfolio/portfolio-family-stairs.webp";
-import portfolioMothersEmbrace from "../assets/images/portfolio/portfolio-mothers-embrace.webp";
 import portfolioCoupleEntryway from "../assets/images/portfolio/portfolio-couple-entryway.webp";
-import portfolioCakecutting from "../assets/images/portfolio/portfolio-cakecutting.webp";
-import portfolioFloralDetail from "../assets/images/portfolio/portfolio-floral-detail.webp";
 import portfolioEditorialBokeh2 from "../assets/images/portfolio/portfolio-editorial-bokeh.webp";
 import portfolioCoupleStringlights from "../assets/images/portfolio/portfolio-couple-stringlights.webp";
-import portfolioGroupKurtas from "../assets/images/portfolio/portfolio-group-kurtas.webp";
-import portfolioVenueNight from "../assets/images/portfolio/portfolio-venue-night.webp";
 import portfolioDiwaliSherwani from "../assets/images/portfolio/portfolio-diwali-sherwani.webp";
 import portfolioDiwaliRedscarf from "../assets/images/portfolio/portfolio-diwali-redscarf.webp";
 import portfolioDiwaliRedsaree from "../assets/images/portfolio/portfolio-diwali-redsaree.webp";
@@ -48,7 +39,6 @@ import portfolioVeliorLobbyPortrait from "../assets/images/portfolio/portfolio-v
 import portfolioVeliorCarDisplay from "../assets/images/portfolio/portfolio-velior-car-display.webp";
 import portfolioVeliorRunwayRose from "../assets/images/portfolio/portfolio-velior-runway-rose.webp";
 import portfolioVeliorBluePortrait from "../assets/images/portfolio/portfolio-velior-blue-portrait.webp";
-import portfolioVeliorRosePinkPair from "../assets/images/portfolio/portfolio-velior-rose-pink-pair.webp";
 import portfolioVeliorRunwayMagenta from "../assets/images/portfolio/portfolio-velior-runway-magenta.webp";
 
 import homeAboutPortrait from "../assets/images/home-about-portrait.webp";
@@ -162,28 +152,6 @@ const withDimensions = (img: ImageMetadata, alt: string): SlotImage => ({
 
 export const portfolioImages: PortfolioImage[] = [
   {
-    key: "portfolio-events-1",
-    img: portfolioEvents1,
-    alt: "Cinematic Katy TX event photography showing guests and atmosphere during a Houston-area celebration",
-    category: "event-photography",
-    label: "Event Coverage",
-    caption:
-      "Cinematic event photography built for the big atmosphere and the smaller moments that give a Houston celebration its shape.",
-    link: "/event-photography-katy-tx",
-    linkText: "See Event Work",
-  },
-  {
-    key: "portfolio-events-2",
-    img: portfolioEvents2,
-    alt: "Houston TX event photography capturing candid guest interaction at a polished Katy corporate event",
-    category: "event-photography",
-    label: "Corporate Events",
-    caption:
-      "Clean coverage, candid reactions, and room details that help a Katy TX event gallery feel complete instead of generic.",
-    link: "/event-photography-katy-tx",
-    linkText: "Event Photography",
-  },
-  {
     key: "portfolio-family-1",
     img: portfolioFamily1,
     alt: "Katy TX family photography portrait in warm evening light for a Houston-area family session",
@@ -193,28 +161,6 @@ export const portfolioImages: PortfolioImage[] = [
       "Family photography that keeps the warmth, movement, and calm connection families in Katy TX want to remember later.",
     link: "/family-photography-katy-tx",
     linkText: "See Family Work",
-  },
-  {
-    key: "portfolio-family-2",
-    img: portfolioFamily2,
-    alt: "Lifestyle family photography in Katy TX with natural connection and cinematic light near Houston",
-    category: "family-photography",
-    label: "Lifestyle Sessions",
-    caption:
-      "Heirloom-minded family photography for Houston and Katy families who want images that still feel true to them.",
-    link: "/family-photography-katy-tx",
-    linkText: "Family Photography",
-  },
-  {
-    key: "portfolio-editorial-1",
-    img: portfolioEditorial1,
-    alt: "Editorial portrait photography by a Katy TX photographer creating refined branding-style imagery near Houston",
-    category: "editorial-portraiture",
-    label: "Editorial Portraits",
-    caption:
-      "Editorial portraiture with the same restraint and presence that runs through every event and family photography session.",
-    link: "/about",
-    linkText: "Meet the Photographer",
   },
   {
     key: "portfolio-housewarming-garland",
@@ -270,17 +216,6 @@ export const portfolioImages: PortfolioImage[] = [
       "Ritual photography built for low light and real movement, so a housewarming ceremony in Katy TX reads true to how it felt.",
     link: "/housewarming-photography-katy-tx",
     linkText: "See Housewarming Work",
-  },
-  {
-    key: "portfolio-idol-detail",
-    img: portfolioIdolDetail,
-    alt: "Silver Kamadhenu idol detail photography styled for a Katy TX housewarming celebration",
-    category: "housewarming-photography",
-    label: "Ritual Detail",
-    caption:
-      "Detail photography for the small symbols that carry a lot of meaning — part of how NiO Pictures covers a Houston-area housewarming.",
-    link: "/housewarming-photography-katy-tx",
-    linkText: "Housewarming Photography",
   },
   {
     key: "portfolio-housewarming-exterior",
@@ -429,12 +364,12 @@ export const portfolioImages: PortfolioImage[] = [
     key: "portfolio-family-goldenhour",
     img: portfolioFamilyGoldenhour,
     alt: "Family in traditional attire with marigold garlands, a kalash and framed deities, gathered outside their new home for a griha pravesham in Katy TX",
-    category: "family-photography",
+    category: "housewarming-photography",
     label: "Griha Pravesham Welcome",
     caption:
       "The whole family at the door of their new home, garlands on and the kalash in hand, before the griha pravesham begins.",
-    link: "/family-photography-katy-tx",
-    linkText: "See Family Work",
+    link: "/housewarming-photography-katy-tx",
+    linkText: "Housewarming Photography",
   },
   {
     key: "portfolio-family-stairs",
@@ -448,17 +383,6 @@ export const portfolioImages: PortfolioImage[] = [
     linkText: "Family Photography",
   },
   {
-    key: "portfolio-mothers-embrace",
-    img: portfolioMothersEmbrace,
-    alt: "Mother and daughter portrait photography in Katy TX showing genuine warmth and connection",
-    category: "family-photography",
-    label: "Generational Portraits",
-    caption:
-      "Mother-daughter connection photographed the way it actually happened — warm, unscripted, and specific to this family.",
-    link: "/family-photography-katy-tx",
-    linkText: "See Family Work",
-  },
-  {
     key: "portfolio-couple-entryway",
     img: portfolioCoupleEntryway,
     alt: "Couple portrait photography at a Houston-area home entryway during a festive celebration",
@@ -466,28 +390,6 @@ export const portfolioImages: PortfolioImage[] = [
     label: "Couple Portraits",
     caption:
       "A welcoming entryway portrait that sets the tone for a Houston-area celebration before the night even gets going.",
-    link: "/event-photography-katy-tx",
-    linkText: "See Event Work",
-  },
-  {
-    key: "portfolio-cakecutting",
-    img: portfolioCakecutting,
-    alt: "Candid cake-cutting photography at a Katy TX milestone birthday celebration with family gathered close",
-    category: "event-photography",
-    label: "Celebration Candids",
-    caption:
-      "Real candid energy from a milestone birthday celebration — the moment a Houston-area family actually pauses to gather around.",
-    link: "/event-photography-katy-tx",
-    linkText: "Event Photography",
-  },
-  {
-    key: "portfolio-floral-detail",
-    img: portfolioFloralDetail,
-    alt: "Floral decor detail photography styled for a Katy TX celebration with soft bokeh lighting",
-    category: "event-photography",
-    label: "Decor Detail",
-    caption:
-      "Decor detail photography that rounds out a Houston-area event gallery beyond just portraits and group shots.",
     link: "/event-photography-katy-tx",
     linkText: "See Event Work",
   },
@@ -510,28 +412,6 @@ export const portfolioImages: PortfolioImage[] = [
     label: "Evening Portraits",
     caption:
       "String-light ambiance and a relaxed couple portrait — the kind of warm evening coverage Katy TX hosts ask for.",
-    link: "/event-photography-katy-tx",
-    linkText: "Event Photography",
-  },
-  {
-    key: "portfolio-group-kurtas",
-    img: portfolioGroupKurtas,
-    alt: "Group portrait photography of friends in colorful kurtas at a Houston-area celebration",
-    category: "event-photography",
-    label: "Group Portraits",
-    caption:
-      "Genuine group energy captured between friends at a Houston-area celebration, color and personality intact.",
-    link: "/event-photography-katy-tx",
-    linkText: "See Event Work",
-  },
-  {
-    key: "portfolio-venue-night",
-    img: portfolioVenueNight,
-    alt: "Wide night photography of a Houston-area home celebration with pool lighting and gathered guests",
-    category: "event-photography",
-    label: "Venue Atmosphere",
-    caption:
-      "A wide atmosphere shot that gives a Houston-area celebration its scale — the kind of image a recap gallery needs.",
     link: "/event-photography-katy-tx",
     linkText: "Event Photography",
   },
@@ -674,16 +554,6 @@ export const portfolioImages: PortfolioImage[] = [
     linkText: "Event Photography",
   },
   {
-    key: "portfolio-velior-rose-pink-pair",
-    img: portfolioVeliorRosePinkPair,
-    alt: "Two women walking the runway in pink at the Velior 3.0 Fashion Show for Breast Cancer Awareness in Houston TX, one in a The Rose Velior 3.0 shirt",
-    category: "fashion-events",
-    label: "Event Coverage",
-    caption: "Pink on the runway for Breast Cancer Awareness, caught mid-stride in mixed ballroom light.",
-    link: "/event-photography-katy-tx",
-    linkText: "Event Photography",
-  },
-  {
     key: "portfolio-velior-runway-magenta",
     img: portfolioVeliorRunwayMagenta,
     alt: "Runway model in a magenta pleated strapless gown with red crystal earrings at the Velior 3.0 Fashion Show in Houston TX",
@@ -692,6 +562,138 @@ export const portfolioImages: PortfolioImage[] = [
     caption: "Shot from the floor as the show moved, with fabric texture and chandelier highlights held in a dark ballroom.",
     link: "/event-photography-katy-tx",
     linkText: "Event Photography",
+  },
+  {
+    key: "portfolio-family-fall",
+    img: familyHeroFall,
+    alt: "Young family of three in matching light blue sitting together on grass under autumn trees in a Katy TX park",
+    category: "family-photography",
+    label: "Fall Family Session",
+    caption:
+      "Matching light blues under autumn trees: a relaxed, unhurried session in a Katy park.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-golden",
+    img: familyGoldenHour,
+    alt: "Mother and her daughter touching foreheads and laughing in golden-hour backlight near Katy TX",
+    category: "family-photography",
+    label: "Golden Hour",
+    caption:
+      "Mother and daughter a few minutes before sunset, with the light doing the rest.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-crawl",
+    img: familyCollageCrawl,
+    alt: "Baby boy in a light gray suit crawling toward the camera while his smiling parents sit behind him, family session near Katy TX",
+    category: "family-photography",
+    label: "First Birthday Session",
+    caption:
+      "He went for the ball; mom and dad stayed in soft focus behind him.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-first-steps",
+    img: homeGridFirstSteps,
+    alt: "Baby boy in a light gray suit taking his first steps on the grass while holding his mother's hands, outdoor family session near Katy TX",
+    category: "family-photography",
+    label: "First Steps",
+    caption:
+      "Still holding on to mom's fingers: first steps, photographed as they happened.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-mom-laugh",
+    img: familyGridMomLaugh,
+    alt: "Laughing mother in a pale blue dress holding her baby son in a light gray suit under the trees, family session near Katy TX",
+    category: "family-photography",
+    label: "Mother and Son",
+    caption:
+      "A laugh shared under the trees, with no pose asked for.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-three-generations",
+    img: familyThreeGenerations,
+    alt: "Grandmother, granddaughter and grandfather smiling together in warm evening light, three-generation family portrait near Katy TX",
+    category: "family-photography",
+    label: "Three Generations",
+    caption:
+      "Grandparents and granddaughter together: the frame that ends up on a wall.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-string-lights",
+    img: familyStringLights,
+    alt: "Girl in a cream sweater holding a strand of warm Christmas string lights at night, holiday portrait near Katy TX",
+    category: "family-photography",
+    label: "Holiday Portraits",
+    caption:
+      "A night portrait under warm Christmas lights at the end of a birthday.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-family-ball-pit",
+    img: storyFirstBirthday3,
+    alt: "One-year-old boy in a light gray suit laughing in a ball pit of blue and white balls at his first birthday party",
+    category: "family-photography",
+    label: "Birthday Giggles",
+    caption:
+      "Pure first-birthday joy in a ball pit.",
+    link: "/family-photography-katy-tx",
+    linkText: "See Family Work",
+  },
+  {
+    key: "portfolio-birthday-cake-cutting",
+    img: storyFirstBirthday1,
+    alt: "Parents cutting a space-themed first birthday cake with their baby son on a picnic blanket under a backlit tree",
+    category: "event-photography",
+    label: "First Birthday",
+    caption:
+      "Cake cutting on a picnic blanket, with the sun behind the tree.",
+    link: "/event-photography-katy-tx",
+    linkText: "See Event Work",
+  },
+  {
+    key: "portfolio-birthday-first-bite",
+    img: eventsGridCakeFeeding,
+    alt: "Father feeding his one-year-old son his first taste of birthday cake at an outdoor first birthday picnic near Katy TX",
+    category: "event-photography",
+    label: "First Bite",
+    caption:
+      "Dad's first spoonful of birthday cake.",
+    link: "/event-photography-katy-tx",
+    linkText: "See Event Work",
+  },
+  {
+    key: "portfolio-birthday-parents-cake",
+    img: portfolioBirthdayParentsCake,
+    alt: "Father feeding the mother a bite of birthday cake at their son's first birthday picnic, blue balloons behind them",
+    category: "event-photography",
+    label: "A Moment for the Parents",
+    caption:
+      "Mom and dad sharing a bite of the cake, too.",
+    link: "/event-photography-katy-tx",
+    linkText: "See Event Work",
+  },
+  {
+    key: "portfolio-birthday-cupcakes",
+    img: eventsGridCupcakes,
+    alt: "Christmas birthday cupcakes with red and blue frosting, a glitter reindeer topper and a Christmas tree topper",
+    category: "event-photography",
+    label: "Celebration Details",
+    caption:
+      "Christmas-themed birthday cupcakes, photographed before the party got to them.",
+    link: "/event-photography-katy-tx",
+    linkText: "See Event Work",
   },
 ];
 
