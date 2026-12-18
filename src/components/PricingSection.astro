@@ -17,6 +17,8 @@ interface Props {
   ctaLabel?: string;
   /** Show the framed-print illustration beside the Legacy Collection card. */
   showWallMock?: boolean;
+  /** Show the add-ons list under the cards. Off on the homepage; the full list stays on /book. */
+  showAddons?: boolean;
 }
 
 const {
@@ -24,8 +26,9 @@ const {
   heading = "Thoughtfully Crafted Collections",
   intro = "Every collection is photographed by me, start to finish, and delivered in a private online gallery within 7 days.",
   ctaHref = "/contact",
-  ctaLabel = "Start a Conversation",
+  ctaLabel = "Check My Date",
   showWallMock = true,
+  showAddons = true,
 } = Astro.props;
 
 const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
@@ -111,6 +114,7 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
       ))}
     </div>
 
+    {showAddons ? (
     <aside class="addons" aria-labelledby="addons-heading">
       <h3 class="addons__heading" id="addons-heading">
         Add-ons — available with any collection
@@ -125,6 +129,13 @@ const ordered = [...PACKAGES].sort((a, b) => a.order - b.order);
         ))}
       </ul>
     </aside>
+    ) : (
+    <p style="text-align: center; margin-top: 2.5rem;">
+      <a href="/book#pricing" class="reviews-link" data-cta="pricing_see_addons">
+        Add-ons and full details on the booking page →
+      </a>
+    </p>
+    )}
   </div>
 </section>
 

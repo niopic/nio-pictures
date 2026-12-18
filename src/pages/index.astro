@@ -423,24 +423,6 @@ const filmShowcaseLd = JSON.stringify({
           font-size: 2rem;
         }
       }
-      .feature-card-group {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        max-width: 920px;
-        margin: 0 auto;
-      }
-      @media (max-width: 768px) {
-        .feature-card-group {
-          grid-template-columns: 1fr;
-          gap: 2rem;
-        }
-      }
-      @media (max-width: 480px) {
-        .feature-card-group {
-          gap: 1.5rem;
-        }
-      }
     </style>
     <link
       rel="preload"
@@ -636,7 +618,7 @@ const filmShowcaseLd = JSON.stringify({
         ></div>
         <div class="service-panel-overlay"></div>
         <div class="service-panel-content">
-          <p class="eyebrow">South Asian · Private</p>
+          <p class="eyebrow">Ceremonies · Celebrations</p>
           <h2 class="service-panel-title">
             Event
             <br />
@@ -985,7 +967,7 @@ const filmShowcaseLd = JSON.stringify({
       </div>
     </section>
 
-    <PricingSection />
+    <PricingSection showAddons={false} />
 
     <section
       class="section"
@@ -1126,54 +1108,6 @@ const filmShowcaseLd = JSON.stringify({
       </div>
     </section>
 
-    <!-- ── Why Katy Families Choose Us ─────────────────────── -->
-    <section
-      class="section"
-      style="background: var(--black); border-top: 1px solid var(--border-light);"
-    >
-      <div class="container">
-        <div class="section-header center reveal">
-          <p class="eyebrow">Why Katy</p>
-          <div class="gold-line center gold-line-animate"></div>
-          <h2 class="display-md">Why Katy Families Keep Coming Back</h2>
-        </div>
-
-        <div class="feature-card-group reveal reveal-delay-1">
-          <div style="padding: 2rem; border: 1px solid var(--border-light); border-radius: 2px;">
-            <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 1rem; color: var(--gold);">
-              Rooted in Katy
-            </h3>
-            <p class="body-lg" style="color: var(--muted);">
-              Katy is home. I know the parks, the venues and where the light is
-              best at golden hour, so your session feels relaxed and well
-              planned.
-            </p>
-          </div>
-
-          <div style="padding: 2rem; border: 1px solid var(--border-light); border-radius: 2px;">
-            <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 1rem; color: var(--gold);">
-              Culturally Attentive
-            </h3>
-            <p class="body-lg" style="color: var(--muted);">
-              From half-saree ceremonies to a grandparents' visit, I photograph
-              knowing what each ritual and each relationship means to your
-              family.
-            </p>
-          </div>
-
-          <div style="padding: 2rem; border: 1px solid var(--border-light); border-radius: 2px;">
-            <h3 style="font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 1rem; color: var(--gold);">
-              Premium, Without the Fuss
-            </h3>
-            <p class="body-lg" style="color: var(--muted);">
-              I handle the planning and the timing, so on the day you can simply
-              be present.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ── Moment Stories ─────────────────────────────────────── -->
     <section
       class="section"
@@ -1280,10 +1214,10 @@ const filmShowcaseLd = JSON.stringify({
         </p>
         <div style="display:flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
           <a href="/contact" class="btn btn-primary btn-arrow" data-cta="closing_start_conversation">
-            Start a Conversation
+            Check My Date
           </a>
-          <a href="#hybrid" class="btn btn-outline" data-cta="closing_ask_hybrid">
-            Ask About Hybrid Film
+          <a href="#hybrid" class="btn btn-outline" data-cta="closing_photo_film">
+            See Photo + Film
           </a>
         </div>
       </div>

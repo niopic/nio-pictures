@@ -1313,113 +1313,6 @@ select.form-control option {
   text-decoration: none;
 }
 
-/* ── Chat Bubble ───────────────────────────────────────────── */
-.chat-bubble {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  z-index: 900;
-}
-
-.chat-btn {
-  width: 58px;
-  height: 58px;
-  background: var(--gold);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 24px rgba(197, 165, 114, 0.35);
-  transition: all var(--dur-base) var(--ease-out);
-  position: relative;
-}
-
-.chat-btn:hover {
-  background: var(--cream);
-  transform: scale(1.08);
-  box-shadow: 0 6px 32px rgba(197, 165, 114, 0.5);
-}
-
-.chat-btn::before {
-  content: "";
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 1px solid rgba(197, 165, 114, 0.3);
-  animation: chatPulse 2.5s ease-in-out infinite;
-}
-
-.chat-btn svg {
-  color: var(--black);
-  transition: color var(--dur-fast) var(--ease);
-}
-
-.chat-popup {
-  position: absolute;
-  bottom: calc(100% + 1rem);
-  right: 0;
-  width: 300px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 2px;
-  padding: 1.5rem;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  transform: translateY(8px) scale(0.97);
-  pointer-events: none;
-  transition: all var(--dur-base) var(--ease-out);
-  transform-origin: bottom right;
-}
-
-.chat-popup.open {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: all;
-}
-
-.chat-popup-title {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 400;
-  color: var(--cream);
-  margin-bottom: 0.5rem;
-}
-
-.chat-popup-text {
-  font-size: 0.85rem;
-  color: var(--muted);
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
-}
-
-.chat-popup-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.chat-popup-actions a {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-accent);
-  font-size: 0.65rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
-  padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border-light);
-  transition: color var(--dur-fast) var(--ease);
-}
-
-.chat-popup-actions a:last-child {
-  border-bottom: none;
-}
-.chat-popup-actions a:hover {
-  color: var(--cream);
-}
-
 /* ── Image Placeholder (for demo) ──────────────────────────── */
 .img-placeholder {
   width: 100%;
@@ -1661,10 +1554,6 @@ select.form-control option {
   .process-steps {
     grid-template-columns: 1fr;
   }
-  .chat-bubble {
-    right: 1.25rem;
-  }
-
   .section {
     padding: 3rem 0;
   }
@@ -1987,7 +1876,17 @@ select.form-control option {
     min-height: 48px;
     padding-inline: 0.9rem;
   }
-  .chat-bubble {
-    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  /* NiO Chat widget (chat.niopictures.com): lift the bubble above the mobile CTA bar */
+  #nio-chat-bubble {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+  }
+  #nio-chat-tooltip {
+    bottom: calc(5.5rem + 68px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  #nio-chat-iframe-container {
+    bottom: calc(5.5rem + 72px + env(safe-area-inset-bottom)) !important;
   }
 }
