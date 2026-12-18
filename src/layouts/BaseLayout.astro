@@ -24,6 +24,8 @@ const {
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
+// Changes on every build, so browsers fetch fresh CSS/JS after each deploy.
+const assetV = `v=${Date.now().toString(36)}`;
 
 const businessSchema = {
   "@context": "https://schema.org",
@@ -183,43 +185,43 @@ const organizationSchema = {
       />
     </noscript>
 
-    <link rel="preload" as="style" href="/assets/css/global.css" />
+    <link rel="preload" as="style" href={`/assets/css/global.css?${assetV}`} />
     <link
       rel="stylesheet"
-      href="/assets/css/global.css"
+      href={`/assets/css/global.css?${assetV}`}
       media="print"
       onload="this.media='all'"
     />
 
     {deferComponentsCss ? (
       <Fragment>
-        <link rel="preload" as="style" href="/assets/css/components.css" />
+        <link rel="preload" as="style" href={`/assets/css/components.css?${assetV}`} />
         <link
           rel="stylesheet"
-          href="/assets/css/components.css"
+          href={`/assets/css/components.css?${assetV}`}
           media="print"
           onload="this.media='all'"
         />
       </Fragment>
     ) : (
-      <link rel="stylesheet" href="/assets/css/components.css" />
+      <link rel="stylesheet" href={`/assets/css/components.css?${assetV}`} />
     )}
 
-    <link rel="preload" as="style" href="/assets/css/animations.css" />
+    <link rel="preload" as="style" href={`/assets/css/animations.css?${assetV}`} />
     <link
       rel="stylesheet"
-      href="/assets/css/animations.css"
+      href={`/assets/css/animations.css?${assetV}`}
       media="print"
       onload="this.media='all'"
     />
 
     <noscript>
-      <link rel="stylesheet" href="/assets/css/global.css" />
-      <link rel="stylesheet" href="/assets/css/components.css" />
+      <link rel="stylesheet" href={`/assets/css/global.css?${assetV}`} />
+      <link rel="stylesheet" href={`/assets/css/components.css?${assetV}`} />
     </noscript>
 
     <noscript>
-      <link rel="stylesheet" href="/assets/css/animations.css" />
+      <link rel="stylesheet" href={`/assets/css/animations.css?${assetV}`} />
     </noscript>
 
     {extraStyles.map((href) => (
@@ -381,7 +383,7 @@ const organizationSchema = {
               <br />
               Serving Greater Houston Area
               <br />
-              Katy - Cypress - Sugar Land - Richmond - Houston
+              Katy · Fulshear · Cypress · Sugar Land · Richmond · Houston
             </p>
             <p style="margin-top: 1rem; line-height: 2.2;">
               <a href="tel:+12814093585" style="display:block;">
@@ -413,11 +415,11 @@ const organizationSchema = {
         <div style="border-top:1px solid var(--border-light);padding:1rem 0;margin-bottom:1rem;">
           <p style="font-size:0.75rem;color:var(--muted);line-height:1.6;">
             This site uses Google Analytics to understand how visitors use our
-            pages. No personal data is sold.
+            pages. No personal data is sold.{" "}
             <a href="/privacy" style="color:var(--muted);">
               Privacy Policy
             </a>
-            &middot;
+            {" · "}
             <a href="/terms" style="color:var(--muted);">
               Terms
             </a>
@@ -426,7 +428,7 @@ const organizationSchema = {
 
         <div class="footer-bottom">
           <p class="footer-copy">
-            &copy; {currentYear}
+            &copy; {currentYear}{" "}
             <span>NiO Pictures</span> - Palanivel. All rights reserved. Katy,
             TX.
           </p>
@@ -452,7 +454,7 @@ const organizationSchema = {
       </a>
     </div>
 
-    <script src="/assets/js/main.js" defer></script>
+    <script src={`/assets/js/main.js?${assetV}`} defer></script>
     <script is:inline>
       (() => {
         const chatWidgetUrl = "https://chat.niopictures.com/widget.js";
